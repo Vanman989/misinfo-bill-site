@@ -11,7 +11,7 @@ var total = typeof FIN !== 'undefined' ? '$' + FIN.totalIn.toFixed(1) + 'b' : '$
 var TILES = [
   { id:'town', href:'/town/', big:'3D', title:'One town, now vs with us', text:'Drag from now to with us and watch the whole country change.', tone:'flame', feature:true },
   { id:'bill', href:'/bill/', big:'48h', title:'Our first bill', text:'MPs show their source, correct the record in 48 hours, and answer for knowingly lying to you.', tone:'red' },
-  { id:'record', href:'/record/', big:'✓✗', title:'Track record', text:'What the last governments said, what happened, and what went right. Every line sourced.', tone:'blue' },
+  { id:'record', href:'/record/', big:'✓✗', title:'Track record', text:'What they promised, what happened, and what it cost you. Every line sourced.', tone:'blue' },
   { id:'bills', href:'/bills/', big:'Fix', title:'Clean-up bills', text:'What was changed, what it means for you, and the bill that fixes it. In plain words.', tone:'green' },
   { id:'tax', href:'/tax/', big:med || 'You', title:'Your tax', text:'Put in your income and see what you keep. The median earner keeps ' + (med || 'more') + ' a year.', tone:'green' },
   { id:'money', href:'/money/', big:'24×', title:'Follow the money', text:'The Rich List grew 24 times since 1986. See what ' + total + ' a year in uncollected tax could pay for.', tone:'amber' },
