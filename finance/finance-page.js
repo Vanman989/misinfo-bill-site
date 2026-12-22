@@ -1,4 +1,4 @@
-/* ============ Honest Politics Party, costings page ============ */
+/* ============ Honest Politics NZ, costings page ============ */
 (function(){
 'use strict';
 function $(id){ return document.getElementById(id); }
@@ -13,7 +13,7 @@ var T = SCHEDULES.today, O = SCHEDULES.ours;
 
 /* summary */
 $('sumCards').innerHTML =
-  '<div class="sumCard up"><span>New money in</span><b>' + bn(FIN.totalIn) + '</b><p>a year, from taxing every kind of income</p></div>' +
+  '<div class="sumCard up"><span>New money in</span><b>' + bn(FIN.totalIn) + '</b><p>a year, from gains, inheritances, windfalls and big corporates</p></div>' +
   '<div class="sumCard down"><span>Tax cut on work</span><b>' + bn(FIN.cut.b) + '</b><p>a year; ' + Math.round(FIN.cut.sharePeopleBetter * 100) + '% of taxpayers pay less</p></div>' +
   '<div class="sumCard flame"><span>More for NZ</span><b>' + bn(FIN.services) + '</b><p>a year: free health care, transport, family incomes</p></div>' +
   '<div class="sumCard up"><span>Deficit cut</span><b>' + bn(FIN.net) + '</b><p>a year, of this year’s $' + FIN.deficit + 'b deficit</p></div>';
@@ -127,5 +127,4 @@ $('world').innerHTML = WORLD_EXAMPLES.map(function(w){
 /* method */
 $('methodBox').innerHTML = '<ul>' + METHOD_NOTES.map(function(m){ return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
 
-$('promoter').innerHTML = PROMOTER ? 'Promoted by ' + esc(PROMOTER) + '.' : '<span class="need">Promoted by: add a name and contact details before this goes live.</span>';
 })();

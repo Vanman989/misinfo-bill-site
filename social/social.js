@@ -1,4 +1,4 @@
-/* ============ Honest Politics Party, social posts page ============ */
+/* ============ Honest Politics NZ, social posts page ============ */
 (function(){
 'use strict';
 
@@ -28,7 +28,7 @@ var promoter = PROMOTER;
 try { promoter = localStorage.getItem(KEY) || PROMOTER; } catch (e) {}
 
 /* ---------- captions ---------- */
-function postUrl(p){ return SITE + (p.id === 'bill' ? '/bill/' : '/'); }
+function postUrl(p){ return SITE + (p.url || (p.id === 'bill' ? '/bill/' : '/')); }
 function caption(p, pl){
   var t = pl.cap === 'long' ? p.long : p.short;
   if (pl.link === true) t += '\n\n' + postUrl(p);
@@ -62,7 +62,7 @@ function cardSVG(p, w, h){
     '<circle cx="' + (w - 40 * k) + '" cy="' + (40 * k) + '" r="' + (300 * k) + '" fill="#E5A024" opacity=".14"/>' +
     '<rect x="' + m + '" y="' + (80 * k) + '" width="' + (72 * k) + '" height="' + (72 * k) + '" rx="' + (16 * k) + '" fill="#D2541F"/>' +
     '<text x="' + (m + 36 * k) + '" y="' + (131 * k) + '" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="' + (42 * k) + '" fill="#FAF8F4">H</text>' +
-    '<text x="' + (m + 96 * k) + '" y="' + (127 * k) + '" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="' + (27 * k) + '" letter-spacing="' + (5 * k) + '" fill="#13161B">HONEST POLITICS PARTY</text>' +
+    '<text x="' + (m + 96 * k) + '" y="' + (127 * k) + '" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="' + (27 * k) + '" letter-spacing="' + (5 * k) + '" fill="#13161B">HONEST POLITICS NZ</text>' +
     big.join('') +
     '<rect x="' + m + '" y="' + ry + '" width="' + (w - 2 * m) + '" height="' + (2 * k) + '" fill="#D9D2C0"/>' +
     '<text x="' + m + '" y="' + (ry + 66 * k) + '" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="' + (38 * k) + '" fill="#13161B">' + esc(p.sub[0]) + '</text>' +
@@ -115,7 +115,6 @@ function renderPromo(){
   var p = promoter.trim();
   $('promoNote').innerHTML = (p ? 'Added to every image, so boosted posts carry it too.' : '<span class="need">Election ads need a promoter statement. Until you add one, the images show a red reminder.</span>') +
     ' For normal (unboosted) posts, the Electoral Commission lets it sit in each account’s bio or About section instead of every caption.';
-  $('promoter').innerHTML = p ? 'Promoted by ' + esc(p) + '.' : '<span class="need">Promoted by: add a name and contact details before this goes live.</span>';
 }
 
 /* ---------- events ---------- */
@@ -156,7 +155,6 @@ function schedule(){
   d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
   return POSTS.map(function(p, i){
     var x = new Date(d); x.setDate(d.getDate() + i * 2);
-    if (x.getFullYear() === 2026 && x.getMonth() === 10 && x.getDate() === 7) x.setDate(8); // nothing new on election day
     return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0') + ' 09:00';
   });
 }

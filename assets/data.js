@@ -1,5 +1,5 @@
 /* ============================================================
-   Honest Politics Party, sourced data file
+   Honest Politics NZ, sourced data file
    Every number traces to the source listed with it.
    confidence: 'official' = Treasury / IRD / OECD / peer-reviewed;
    'party' = a party's own costing; 'estimate' = our arithmetic on
@@ -12,6 +12,8 @@ const PROMOTER = '';
 const SITE = 'https://honestpoliticsnz.pages.dev';
 
 const VALUES = [
+  { id:'honesty', title:'Honesty first',
+    text:'Every claim we make shows its source, and every estimate is marked as one. If the evidence says we are wrong, we change it and say so.' },
   { id:'labour', title:'Labour over wealth',
     text:'Most New Zealanders get ahead by working. The tax system should reward work, not just ownership.' },
   { id:'earned', title:'Money earned is money taxed',
@@ -24,6 +26,15 @@ const VALUES = [
     text:'When machines do more of the work, a tax system built on wages runs dry. Taxing every kind of income keeps hospitals, schools and Super funded.' }
 ];
 
+/* ---------- How we decide: the rules every policy has to pass ---------- */
+const RULES = [
+  { title:'Evidence first', text:'Only ideas with real results behind them, here or overseas.' },
+  { title:'For the many', text:'Each policy must help most New Zealanders.' },
+  { title:'Pays its way', text:'Costed against Treasury’s books, with the working shown.' },
+  { title:'Show both sides', text:'We print the case against and say what nobody knows yet. No leading questions, no picking only the numbers that suit.' },
+  { title:'People decide', text:'Evidence shows what works. People choose what matters, and people answer for it.' }
+];
+
 /* ---------- Facts reused across the site (all sourced) ---------- */
 const FACTS = {
   rich311: { rate:8.9, nurse:22, gains:80, wages:7, families:311,
@@ -31,13 +42,13 @@ const FACTS = {
   houses2021: { gainB:370, allIncomeB:268,
     src:['RNZ / CoreLogic: housing reached $1.72T in 2021', 'https://www.rnz.co.nz/news/business/460216/residential-real-estate-value-reaches-1-point-72-trillion-in-last-quarter-of-2021'],
     src2:['IRD, individuals’ total taxable income (2024 tax year)', 'https://www.ird.govt.nz/about-us/tax-statistics/revenue-refunds/income-distribution/individuals-total-taxable-income'] },
-  pay: { from:400, to:1730, cpi:3.20,
-    src:['Stats NZ, average weekly earnings, June 2026', 'https://www.stats.govt.nz/information-releases/labour-market-statistics-june-2026-quarter/'],
-    srcCpi:['Stats NZ, CPI June 2026 quarter (1,359 vs 1986 average 424.4)', 'https://www.stats.govt.nz/information-releases/consumers-price-index-june-2026-quarter/'],
+  pay: { from:400, to:1743, cpi:3.22,
+    src:['Stats NZ, average weekly earnings, September 2026', 'https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/'],
+    srcCpi:['Stats NZ, CPI September 2026 quarter (1,368 vs 1986 average 424.4)', 'https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/'],
     src2:['NZHistory, the 1980s (1984 and 1989 wages; 1986 worked out between them)', 'https://nzhistory.govt.nz/culture/the-1980s/overview'] },
-  houses: { from:71222, to:755000,
+  houses: { from:71222, to:775000,
     src:['interest.co.nz: Stats NZ national median house price, 1986', 'https://www.interest.co.nz/property/87961/adjusting-inflation-gains-house-prices-past-four-years-are-actually-nothing-special'],
-    src2:['REINZ national median, September 2026', 'https://www.mpamag.com/nz/specialty/residential/south-island-outshines-north-as-nz-house-sales-slide/593272'] },
+    src2:['REINZ national median, November 2026', 'https://auckland.scoop.co.nz/2026/12/regional-price-gains-stand-out-in-a-measured-november-market/'] },
   richList: { from:5.3, to:129, mult:'24×', payMult:'about 4×',
     src:['RNZ: Rich List reaches $129B (2026)', 'https://www.rnz.co.nz/news/business/598201/tech-drives-rich-list-growth-with-aotearoa-s-wealthiest-worth-total-of-129-billion'] },
   wealthShare: { top1:26.1, bottom50:6.7,
@@ -102,6 +113,20 @@ const TAX_PLAN = [
     why:'The owner did nothing to earn it; a public decision created it. Recommended in the OECD’s 2026 survey of New Zealand.',
     confidence:'official',
     src:[['OECD Economic Survey of New Zealand 2026', 'https://www.oecd.org/en/publications/oecd-economic-surveys-new-zealand-2026_3ec5de98-en.html']] },
+  { id:'corporate', title:'Big corporates pay where they earn',
+    plain:'The company tax rate stays at 28% for everyone. What changes is what gets counted. Fees that big tech firms send to their own overseas companies are taxed at 5% before they leave, the four biggest banks pay a small yearly levy, and every multinational has to publish what it earns and pays in each country.',
+    who:'Multinationals that send their New Zealand income offshore as fees, and banks with more than $100 billion in liabilities: ANZ, ASB, BNZ and Westpac.',
+    b:0.577, money:'About $577m in the first year.',
+    working:'$204m from the 5% tax on offshore fees and $373m from a 0.06% bank levy, both Green Party costings for 2027/28. The fees figure covers seven companies only. Publishing has not been costed, so we count nothing for it.',
+    why:'In 2024 Google New Zealand took in $1.139 billion, sent over $1 billion of it to Singapore as a service fee, and paid $4.4 million in tax. The four big banks are among the most profitable anywhere, and Australia already charges its own big banks this same levy.',
+    against:'Banks may pass some of a levy on to customers, and the United States has threatened tariffs on countries that single out its tech firms. That is why this enforces a tax New Zealand already has on royalties instead of adding a new digital tax. We also looked at a higher rate for big companies and left it out: 28% is already above the OECD average of 24.2%, and the 2019 Tax Working Group recommended against it.',
+    confidence:'party',
+    src:[['Green Party tax policy 2026, costings', 'https://assets.nationbuilder.com/beachheroes/pages/71965/attachments/original/1782084525/GreensTaxPolicy2026.pdf'],
+         ['RNZ, big tech tax in New Zealand (2025)', 'https://www.rnz.co.nz/news/national/572813/squeezing-a-bigger-slice-of-the-tax-pie-from-big-tech-companies'],
+         ['Tax Working Group 2019, Final Report Vol I', 'https://taxworkinggroup.govt.nz/resources/future-tax-final-report-vol-i-html.html'],
+         ['Tax Foundation, OECD average rate 2025', 'https://taxfoundation.org/research/all/global/2025-international-tax-competitiveness-index/'],
+         ['Euronews, US tariff threat (2025)', 'https://www.euronews.com/next/2025/08/26/trump-threatens-tariffs-on-nations-imposing-digital-taxes-on-us-tech'],
+         ['KPMG, Australia’s first public country-by-country reports (2026)', 'https://kpmg.com/us/en/taxnewsflash/news/2026/11/australia-ato-public-cbc-reports-first-tranche.html']] },
   { id:'brackets', title:'Lower tax on work, most for lower earners',
     plain:'',  // filled from OUR_BANDS_LEAD in income-dist.js
     who:'Every worker, pensioner and student with income.',
@@ -183,6 +208,9 @@ const BILLS = [
   { title:'Political Integrity (Misinformation Accountability) Bill', status:'Drafted',
     text:'Lie under oath and you can go to prison. Lie to your boss and you can be sacked. This bill makes knowingly lying to voters an offence for MPs, with a 48-hour window to correct the record.',
     href:'/bill/', cta:'Read the bill' },
+  { title:'The clean-up bills', status:'First drafts',
+    text:'A public hearing for every new law, equal pay claims back, enrolment up to election day, a yearly report on who pays tax, and no favours for donors. In plain words first.',
+    href:'/bills/', cta:'See what they fix' },
   { title:'The tax plan, as a bill', status:'Next',
     text:'The plan on this page, written into law: every capital gain taxed like wages, big inheritances taxed like income, and the money used to bring the tax on work down.',
     href:'#plan', cta:'See the plan' }
@@ -198,7 +226,7 @@ const READING = [
   { title:'The Triumph of Injustice', who:'Saez and Zucman (2019)', took:'Read and weighed. Their yearly wealth tax was not chosen: we tax what you make, not what you have.', url:'https://eml.berkeley.edu/~saez/saez-zucman-wealthtax-warren-feb21.pdf' }
 ];
 
-/* ---------- Unbrainwashing: the myths ---------- */
+/* ---------- The myths ---------- */
 const SRC_TWG_INTERIM = ['Tax Working Group, Interim Report (2018)', 'https://taxworkinggroup.govt.nz/sites/default/files/2018-09/twg-interim-report-sep18.pdf'];
 const SRC_OECD_CGT = ['OECD Taxation Working Paper 72, Taxing capital gains (2025), Table 1', 'https://www.grantthornton.sa/globalassets/_markets_/sau/media/pdfs/oecd-taxing-capital-gains.pdf'];
 const MYTHS = [

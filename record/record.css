@@ -1,0 +1,59 @@
+/* the track record page, on top of /assets/party.css */
+.rcRule{margin-top:22px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--rule);border-left:5px solid var(--flame);font-size:15.5px;color:var(--sec);max-width:720px}
+.rcRule b{color:var(--ink)}
+.rcList{display:grid;gap:12px}
+.rcCard{display:grid;border-radius:16px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shad);overflow:hidden}
+.rcSaid{padding:18px;background:#F6F2EA}
+.rcSaid small,.rcDid small{display:block;font:800 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rcSaid p{margin:8px 0 8px;font:600 21px/1.25 var(--serif)}
+.rcSaid span{font-size:13px;color:var(--muted)}
+.rcDid{padding:18px}
+.rcDid p{margin:8px 0 0;font-size:15.5px;color:var(--sec)}
+.rcTag{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:10px;background:#FBEFEC;color:var(--red);font:800 12.5px var(--sans)}
+.rcReply{font-size:14.5px!important}
+.rcReply b{color:var(--ink)}
+.rcDid .src,.rcNum .src,.rcGroup .src{margin-top:10px;font-size:12px;color:var(--muted)}
+@media (min-width:760px){ .rcCard{grid-template-columns:5fr 7fr} .rcSaid,.rcDid{padding:20px 22px} }
+
+.rcBars{display:grid;gap:9px;margin:8px 0 6px}
+.rcBar{display:grid;grid-template-columns:112px 1fr 40px;align-items:center;gap:12px;font:700 14px var(--sans)}
+.rcBar small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.rcBar div{height:26px;border-radius:6px;background:#F3E6D6}
+.rcBar i{display:block;height:100%;border-radius:6px;background:#C9BFAE}
+.rcBar.now i{background:var(--flame)}
+.rcBar b{font:700 24px/1 var(--serif)}
+.rcBar.now b{color:var(--flame)}
+
+.rcNums{display:grid;gap:12px}
+.rcNum{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shad)}
+.rcNumTop{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.rcNum h3{margin:0;font:700 19px/1.25 var(--serif)}
+.rcNumTop span{flex:none;padding:3px 10px;border-radius:10px;font:800 12px var(--sans);background:#F1EDE4;color:#6B5A2E}
+.rcNum.up .rcNumTop span{background:rgba(30,122,85,.12);color:var(--green)}
+.rcNum.down .rcNumTop span{background:#FBEFEC;color:var(--red)}
+.rcPair{display:flex;align-items:center;gap:16px;margin:12px 0 10px}
+.rcPair b{display:block;font:700 30px/1 var(--serif);letter-spacing:-.02em}
+.rcPair small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.rcPair i{font:700 20px var(--sans);font-style:normal;color:var(--muted)}
+.rcNum p{margin:0;font-size:14.5px;color:var(--sec)}
+@media (min-width:700px){ .rcNums{grid-template-columns:1fr 1fr} }
+
+.rcGroup{border-radius:16px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shad)}
+.rcGroup summary{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;list-style:none}
+.rcGroup summary::-webkit-details-marker{display:none}
+.rcGroup summary h3{margin:0;flex:1;font:700 21px/1.2 var(--serif)}
+.rcGroup summary small{color:var(--muted);font-size:13px}
+.rcGroup summary::after{content:'+';font:700 22px/1 var(--sans);color:var(--flame)}
+.rcGroup[open] summary::after{content:'−'}
+.rcGroup ul{margin:0;padding:0 18px 6px;list-style:none}
+.rcGroup li{padding:14px 0;border-top:1px solid var(--rule)}
+.rcGroup li p{margin:0;font-size:16px}
+.rcGroup li .rcReply{margin-top:6px;color:var(--sec)}
+.rcGroup summary:focus-visible,.rcUsRow:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+.rcUs{border-radius:16px;background:#fff;border:1px solid #F1DCC6;box-shadow:var(--shad);overflow:hidden}
+.rcUsRow{display:grid;gap:4px;padding:15px 18px;border-top:1px solid #F1DCC6;text-decoration:none;font-size:16px;color:var(--sec)}
+.rcUsRow b{color:var(--flame)}
+.rcUsHead{border-top:0;font:800 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rcUsHead span:last-child{display:none}
+@media (min-width:700px){ .rcUsRow{grid-template-columns:1fr 1fr;gap:22px} .rcUsHead span:last-child{display:block} }

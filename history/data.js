@@ -33,12 +33,12 @@ const CASES = [
          ['Library of Congress country study, Chile', 'https://countrystudies.us/chile/60.htm']] },
   { id:'cuba', place:'Cuba', years:'1962 to now', year:1962, lat:21.5, lon:-79.0, kind:'pressure',
     tried:'Took over land and foreign-owned businesses after the 1959 revolution, with free health care and education for all.',
-    outside:'A 1960 US State Department memo proposed weakening Cuba’s economy to bring “hunger, desperation and overthrow of government”. The full US embargo began in 1962. In October 2025 the UN General Assembly voted 165 to 7 to call for it to end.',
+    outside:'A 1960 US State Department memo proposed weakening Cuba’s economy to bring “hunger, desperation and overthrow of government”. The full US embargo began in 1962. In October 2026 the UN General Assembly called for it to end by 130 votes to 17, with 25 abstaining. A year earlier it was 165 to 7.',
     home:'Cuba’s economy shrank by about a third when Soviet support ended in 1989 to 1993, and it shrank again in 2023 to 2025. Human Rights Watch reports hundreds of political prisoners and state control of all media.',
     after:'Cuba says the embargo costs it about $8 billion a year; that is the government’s own figure, not an independent one.',
     lesson:'The embargo and Cuba’s own one-party system have both hurt ordinary Cubans.',
     src:[['US State Department, Mallory memo (1960)', 'https://history.state.gov/historicaldocuments/frus1958-60v06/d499'],
-         ['UN General Assembly vote, October 2025', 'https://press.un.org/en/2025/ga12723.doc.htm'],
+         ['UN General Assembly vote, October 2026', 'https://press.un.org/en/2026/ga12801.doc.htm'], ['UN General Assembly vote, October 2025', 'https://press.un.org/en/2025/ga12723.doc.htm'],
          ['Human Rights Watch via ecoi.net, Cuba', 'https://www.ecoi.net/en/document/2136203.html']] },
   { id:'venezuela', place:'Venezuela', years:'2017 to 2026', year:2017, lat:7.0, lon:-66.0, kind:'pressure',
     tried:'Used oil money to fund social programmes, food subsidies and price controls.',
@@ -65,20 +65,20 @@ const WORKED = [
 
 const NYC = {
   id:'nyc', place:'New York City', years:'2026, now', year:2026, lat:40.7, lon:-74.0, kind:'now',
-  intro:'Mayor Zohran Mamdani took office on 1 January 2026 promising a city working people can afford. Nine months in:',
+  intro:'Mayor Zohran Mamdani took office on 1 January 2026 promising a city working people can afford. Nearly a year in:',
   working:[
-    ['Rent freeze', 'About 2.5 million tenants in rent-stabilised homes get no rent rise on one- or two-year leases from 1 October 2026.', ['NYC Rent Guidelines Board, 2026 to 2027', 'https://rentguidelinesboard.cityofnewyork.us/adopted-summary-of-guidelines-2026-27/']],
-    ['Faster buses', 'Buses averaged 8.5 mph in August 2026, the fastest in four years.', ['Streetsblog NYC', 'https://nyc.streetsblog.org/2026/09/29/wheels-up-city-bus-speeds-hit-four-year-high-under-mayor-mamdani']],
+    ['Rent freeze', 'About a million rent-stabilised homes get no rent rise on one- or two-year leases from 1 October 2026. A judge upheld it in November; landlords have appealed.', ['amNewYork, rent freeze survives challenge', 'https://www.amny.com/politics/mamdanis-rent-freeze-survives-landlord/']],
+    ['Faster buses', 'Buses averaged 8.5 mph in August 2026, the fastest in four years. By November it was back to 8.2.', ['Streetsblog NYC', 'https://nyc.streetsblog.org/2026/09/29/wheels-up-city-bus-speeds-hit-four-year-high-under-mayor-mamdani']],
     ['Free childcare for two-year-olds', 'Started in September 2026 for about 2,000 children, saving families over $20,000 each, aiming for 12,000 next year.', ['Chalkbeat New York', 'https://www.chalkbeat.org/newyork/2026/09/10/mamdani-2-k-program-launches-with-cost-savings-payment-delays/']],
-    ['Safer streets', 'Murders and shootings to August 2026 were the lowest on record.', ['NYPD', 'https://www.nyc.gov/site/nypd/news/PR014/nypd-safest-summer-shooting-incidents-shooting-victims-murders-recorded']],
-    ['Popular', '60% of New York City voters view him favourably (Quinnipiac, September 2026).', ['Quinnipiac poll', 'https://poll.qu.edu/poll-release?releaseid=3967']]
+    ['Safer streets', 'Murders (253) and shootings (584) from January to November 2026 were the lowest on record.', ['ABC7 New York, NYPD figures', 'https://abc7ny.com/post/nypd-reports-record-low-shootings-shooting-victims-murders-2026/20112990/']],
+    ['Popular', '69% of New York City voters view him favourably (Siena, October 2026).', ['amNewYork, Siena poll', 'https://www.amny.com/news/new-siena-poll-hochul-blakeman-mamdanis/']]
   ],
   early:[
     ['City-owned supermarkets', 'Five planned, one per borough, aiming to sell produce, meat and pantry staples 30% cheaper. The first opens at the end of 2027.', ['NYC Mayor’s Office', 'https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-unveils-30--discount---including-all-produce--all-']]
   ],
   blocked:[
     ['Free buses', 'The state runs the buses and sets fares, so the city cannot make them free on its own.', ['NY1', 'https://ny1.com/nyc/all-boroughs/traffic_and_transit/2026/05/11/meet-mamdani-senior-advisor-for-fast-and-free-buses']],
-    ['Millionaire tax', 'The state budget did not raise income or company taxes. A tax on second homes worth $5 million or more passed, but its rollout is in court.', ['NYS Focus, state budget', 'https://nysfocus.com/2026/05/29/new-york-final-state-budget-2026-funding-guide-hochul']]
+    ['Millionaire tax', 'The state budget did not raise income or company taxes. A tax on second homes worth $5 million or more passed. The city won an appeal over its rollout in November, and two court challenges remain.', ['The Boston Report, second-home tax ruling', 'https://thebostonreport.com/2026/11/04/mamdani-pied-a-terre-tax-appeals-court-ruling']]
   ]
 };
 

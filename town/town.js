@@ -1,5 +1,5 @@
 /* ============================================================
-   Honest Politics Party: One town, now vs with us
+   Honest Politics NZ: One town, now vs with us
    A low-poly island town. One slider sweeps it from how New Zealand
    works now to how it works with us. Every figure comes from
    /assets/data.js, /assets/income-dist.js and /assets/finance.js.
@@ -48,18 +48,18 @@ try {
 
   CH = [
     { id:'mansion', name:'Money made from our society',
-      now: bn(GAINS) + ' a year earned from our society, never given back', us: bn(GAINS) + ' a year given back, taxed like wages',
+      now: bn(GAINS) + ' a year in tax, never collected', us: bn(GAINS) + ' a year collected, like the tax on wages',
       title:'No more laundering money from the society you earn it in',
-      nowLong:'Every year about ' + bn(GAINS) + ' in capital gains, big inheritances and rezoning windfalls is made from our society, from our roads, our workers, our schools and our councils’ decisions, and none of it is given back. Counting everything they make, New Zealand’s ' + R311.families + ' wealthiest families pay ' + R311.rate + '% tax. A nurse pays ' + R311.nurse + '%.',
-      usLong:'Every capital gain is taxed like wages, homes included, spread over the years it was owned. Inheritances over $1 million are taxed like income. Half of every rezoning windfall is taxed. Together that is ' + bn(GAINS) + ' a year.',
-      figs:[[bn(GAINS), 'a year, taxed instead of escaping'], [R311.rate + '%', 'what the ' + R311.families + ' wealthiest families pay today, on everything they make']],
+      nowLong:'Every fortune here is made from our society: our roads, our workers, our schools and our councils’ decisions. Tax on capital gains, big inheritances, rezoning windfalls and big companies’ offshore fees would come to about ' + bn(GAINS) + ' a year. Today it isn’t collected. Counting everything they make, New Zealand’s ' + R311.families + ' wealthiest families pay ' + R311.rate + '% tax. A nurse pays ' + R311.nurse + '%.',
+      usLong:'Every capital gain is taxed like wages, homes included, spread over the years it was owned. Inheritances over $1 million are taxed like income. Half of every rezoning windfall is taxed. Big tech pays tax on the fees it sends offshore, and the four biggest banks pay a small levy. Together that is ' + bn(GAINS) + ' a year.',
+      figs:[[bn(GAINS), 'a year in tax, collected instead of missed'], [R311.rate + '%', 'what the ' + R311.families + ' wealthiest families pay today, on everything they make']],
       list:{ head:'Where the ' + bn(GAINS) + ' comes from', rows: FIN.moneyIn.map(function(m){ return [m.label, bn(m.b)]; }) },
-      paras:[TP.cgt.plain, TP.inherit.plain, TP.cgt.why],
-      src:[TP.cgt.src[0], TP.inherit.src[0], R311.src] },
+      paras:[TP.cgt.plain, TP.inherit.plain, TP.corporate.plain],
+      src:[TP.cgt.src[0], TP.inherit.src[0], TP.corporate.src[0], R311.src] },
     { id:'purse', name:'Public purse (IRD)',
       now:'Gets $0 of the ' + bn(GAINS), us: bn(GAINS) + ' in, ' + bn(BACK) + ' back out',
       title:'Every dollar in, every dollar out',
-      nowLong:'The public purse gets nothing from the ' + bn(GAINS) + ' a year in untaxed gains. Today ' + workShare + '% of all tax comes from income tax and GST: from work and spending.',
+      nowLong:'The public purse collects none of that ' + bn(GAINS) + ' a year. Today ' + workShare + '% of all tax comes from income tax and GST: from work and spending.',
       usLong: bn(GAINS) + ' a year comes in. ' + bn(BACK) + ' goes straight back out as lower tax on work and free services, and ' + bn(NET) + ' a year goes to the books. Nothing is paid for by borrowing.',
       figs:[[bn(GAINS), 'comes in a year'], [bn(BACK), 'goes back out to people'], ['+' + bn(NET), 'a year for the books']],
       list:{ head:'Where it goes', rows: FIN.moneyOut.map(function(m){ return [m.label, bn(-m.b)]; }).concat([['Left over for the books', bn(NET)]]) },
@@ -136,11 +136,11 @@ try {
 /* ---------------- shared page pieces ---------------- */
 function chip(cls, label, val){ return '<span class="lgc"><i class="' + cls + '"></i>' + esc(label) + ' <b>' + esc(val) + '</b></span>'; }
 function headlines(){
-  $('hNow').textContent = 'Today, ' + bn(GAINS) + ' a year flows to the top, untaxed.';
+  $('hNow').textContent = 'Today, ' + bn(GAINS) + ' a year in tax goes uncollected.';
   $('hUs').innerHTML = 'With us, it comes back <em>to everyone.</em>';
   $('tLeg').innerHTML =
-    '<div id="lgNow">' + chip('c-gold', 'Untaxed gains', bn(GAINS)) + chip('c-grey', 'Tax on work we would cut', bn(CUT)) + '<span class="lgNote">Dots in proportion to dollars, a year</span></div>' +
-    '<div id="lgUs">' + chip('c-gold', 'Gains taxed', bn(GAINS)) + chip('c-green', 'Tax cut', bn(CUT)) + chip('c-blue', 'Free services', bn(SERV)) + chip('c-slate', 'To the books', bn(NET)) + '<span class="lgNote">Dots in proportion to dollars, a year</span></div>';
+    '<div id="lgNow">' + chip('c-gold', 'Tax not collected', bn(GAINS)) + chip('c-grey', 'Tax on work we would cut', bn(CUT)) + '<span class="lgNote">Dots in proportion to dollars, a year</span></div>' +
+    '<div id="lgUs">' + chip('c-gold', 'Tax collected', bn(GAINS)) + chip('c-green', 'Tax cut', bn(CUT)) + chip('c-blue', 'Free services', bn(SERV)) + chip('c-slate', 'To the books', bn(NET)) + '<span class="lgNote">Dots in proportion to dollars, a year</span></div>';
 }
 /* the key to the dots sits under the headline on phones, in the control bar on wider screens */
 function placeLegend(){
@@ -203,7 +203,7 @@ function showFallback(reason){
   };
   fb.innerHTML = '<div class="fbWrap">' +
     '<div class="tKick">One town: now vs with us</div>' +
-    '<h1 class="fbH">Today, ' + esc(bn(GAINS)) + ' a year flows to the top, untaxed. <em>With us, it comes back to everyone.</em></h1>' +
+    '<h1 class="fbH">Today, ' + esc(bn(GAINS)) + ' a year in tax goes uncollected. <em>With us, it comes back to everyone.</em></h1>' +
     '<p class="fbNote">' + esc(notes[reason] || notes.error) + '</p>' +
     '<section class="fbPanel fbNow"><h2><i>Now</i>How New Zealand works today</h2><ol class="fbList">' +
       CH.map(function(c){ return '<li><b>' + esc(c.name) + '</b><strong>' + esc(c.now) + '</strong><p>' + esc(c.nowLong) + '</p></li>'; }).join('') +
@@ -1202,6 +1202,7 @@ function start3D(THREE, OrbitControls){
   function camGet(){ _off.copy(camera.position).sub(controls.target); sph.setFromVector3(_off); return { r: sph.radius, ph: sph.phi, th: sph.theta, x: controls.target.x, y: controls.target.y, z: controls.target.z }; }
   function camSet(c){ controls.target.set(c.x, c.y, c.z); sph.set(c.r, c.ph, c.th); camera.position.setFromSpherical(sph).add(controls.target); camera.lookAt(controls.target); }
   function camLerp(a, b, k){ var d = b.th - a.th; d = Math.atan2(Math.sin(d), Math.cos(d)); return { r: lerp(a.r, b.r, k), ph: lerp(a.ph, b.ph, k), th: a.th + d * k, x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z: lerp(a.z, b.z, k) }; }
+  var tourId = null, tourAnim = null;
   var camAnim = null, play = null, userHold = false, idle = 0;
   function flyTo(to, dur, done){
     if (reduce){ camSet(to); controls.update(); if (done) done(); return; }
@@ -1238,6 +1239,11 @@ function start3D(THREE, OrbitControls){
     ui.top = hudRect[3];
     ui.obst = [r4(tb, 2), hudRect, r4(ct, 4)];
     if (you.offsetParent){ var yr = you.getBoundingClientRect(); if (yr.width) ui.obst.push(r4(yr)); }
+    if (tourId){
+      var tr = $('tour').getBoundingClientRect();
+      ui.obst = [r4(tb, 2), r4(tr), r4(ct, 4)]; ui.top = ui.topbar;
+      if (narrow) ui.bot = H - tr.top;
+    }
     ui.sl = slider.getBoundingClientRect();
     document.documentElement.style.setProperty('--ctrlH', (H - ct.top + 10) + 'px');
   }
@@ -1303,14 +1309,14 @@ function start3D(THREE, OrbitControls){
     var y = Math.round(t * maxScroll); lastSetScroll = y;
     window.scrollTo(0, y);
   }
-  slider.addEventListener('input', function(){ if (play) stopPlay(); $('play').classList.remove('pulse'); setT(slider.value / 1000, 'slider'); });
+  slider.addEventListener('input', function(){ if (play) stopPlay(); tourAnim = null; setT(slider.value / 1000, 'slider'); });
   if (scrollMode){
     window.addEventListener('scroll', function(){
       var y = window.scrollY;
       if (Math.abs(y - lastSetScroll) < 2) return;
       lastSetScroll = -99;
       if (play) stopPlay();
-      $('play').classList.remove('pulse');
+      tourAnim = null;
       setT(y / maxScroll, 'scroll');
     }, { passive: true });
   }
@@ -1318,12 +1324,11 @@ function start3D(THREE, OrbitControls){
   /* ---------- play: the cinematic sweep ---------- */
   var playBtn = $('play'), playTxt = $('playTxt'), playIcon = $('playIcon');
   function updatePlayBtn(){
-    var label = play ? 'Pause' : t > 0.98 ? 'Watch again' : 'Watch it change';
+    var label = play ? 'Pause' : t > 0.98 ? 'Watch again' : 'Watch it all change';
     if (playTxt.textContent !== label) playTxt.textContent = label;
     playIcon.setAttribute('d', play ? 'M8.6 7h2.6v10H8.6zM12.8 7h2.6v10h-2.6z' : 'M9.5 7.5v9l7.5-4.5z');
   }
   function startPlay(){
-    playBtn.classList.remove('pulse');
     if (reduce){ setT(t > 0.5 ? 0 : 1); return; }
     camAnim = null; controls.autoRotate = false;
     var c0 = camGet();
@@ -1389,10 +1394,10 @@ function start3D(THREE, OrbitControls){
   }
   function layoutCards(){
     var placed = ui.obst.slice(), top = ui.topbar + 4, bottom = ui.ctrlTop - 4, fulls = 0;
-    var maxFull = W < 761 ? 4 : W < 1100 ? 6 : 7;
+    var maxFull = tourId ? 0 : W < 761 ? 2 : 3;   // a few at a time: the tour explains the rest
     for (var i = 0; i < CARDS.length; i++){
       var c = CARDS[i], a = project(c.anchor);
-      var onScreen = a.z < 1 && a.x > -20 && a.x < W + 20 && a.y > top + 10 && a.y < bottom;
+      var onScreen = a.z < 1 && a.x > -20 && a.x < W + 20 && a.y > top + 10 && a.y < bottom && (!tourId || c.id === tourId);
       var want = 'hide', rect = null;
       if (onScreen && fulls < maxFull){
         // try above the building, then nudged left or right, then a little higher;
@@ -1478,6 +1483,62 @@ function start3D(THREE, OrbitControls){
     }
     if (!open) idle = 6;
   };
+
+  /* ---------- the tour: one building at a time, now and then with us ---------- */
+  var TOUR = [
+    { id:'mansion', h:'Some money is taxed. Some isn’t.', now:'Wages are taxed from the first dollar. Most money made by owning things, like selling a rental or shares, isn’t. That leaves ' + bn(GAINS) + ' a year uncollected.', us:'Every kind of income is taxed the same way as wages.' },
+    { id:'homes', h:'Your pay', now:'The median earner pays ' + money(TAX_NOW) + ' a year in income tax.', us:'They pay ' + money(TAX_US) + ' and keep ' + money(KEEP) + ' more, every year.' },
+    { id:'health', h:'Your doctor', now:'The GP, the dentist and the prescription all cost you.', us:'Three free GP visits a year, free dental and free prescriptions.' },
+    { id:'station', h:'Getting around', now:'You pay a fare, and trains don’t come often.', us:'Buses, trains and ferries are free, and more trains run.' },
+    { id:'market', h:'Your groceries', now:'Two big chains make about $1 million a day in excess profit.', us:'A public supermarket sells whole food and only covers its costs.' },
+    { id:'lease', h:'A home of your own', now:'For many families, a first home is out of reach.', us:'Buy the house on a 99-year lease, with a low-cost state loan.' },
+    { id:'purse', h:'Does it add up?', now:'This year the government is ' + bn(FIN.deficit) + ' short.', us:'The plan pays its own way, with ' + bn(NET) + ' a year left over to shrink that.' }
+  ];
+  var tourBox = $('tour'), tourAt = 0;
+  function tourGo(i){
+    var s = TOUR[i], f = FOCUS[s.id], lastStop = i === TOUR.length - 1;
+    if (play) stopPlay();
+    toggleYou(false);
+    tourAt = i; tourId = s.id; controls.autoRotate = false;
+    body.classList.add('touring'); tourBox.hidden = false; tourBox.classList.remove('us');
+    tourBox.innerHTML = '<div class="trTop"><span class="tKick">' + (i + 1) + ' of ' + TOUR.length + '</span><button type="button" class="trX" aria-label="Close the tour">×</button></div>' +
+      '<h2>' + esc(s.h) + '</h2>' +
+      '<div class="trNow"><b>Now</b><p>' + esc(s.now) + '</p></div><div class="trUs"><b>With us</b><p>' + esc(s.us) + '</p></div>' +
+      '<div class="trBtns">' + (i ? '<button type="button" class="ghostBtn trBack">Back</button>' : '') +
+        '<button type="button" class="pillBtn trNext">' + (lastStop ? 'Finish' : 'Next') + '</button><button type="button" class="trMore">Sources</button></div>';
+    measureUI();
+    setT(0, 'tour');
+    tourAnim = { el: 0 };
+    flyTo({ r: fit * 0.5, ph: 0.95, th: camGet().th, x: f[0], y: f[1], z: f[2] }, 1.2);
+    tourBox.querySelector('.trNext').focus({ preventScroll: true });
+  }
+  function tourEnd(){
+    if (!tourId) return;
+    tourId = null; tourAnim = null; tourBox.hidden = true; body.classList.remove('touring');
+    measureUI(); setT(1, 'tour'); flyTo(HOME, 1.4, function(){ idle = 3; });
+    $('tourBtn').focus({ preventScroll: true });
+  }
+  function stepTour(dt){
+    tourAnim.el += dt;
+    var v = reduce ? 1 : easeSine(clamp((tourAnim.el - 2) / 2, 0, 1));
+    setT(v, 'tour');
+    if (v > 0.5) tourBox.classList.add('us');
+    if (v >= 1) tourAnim = null;
+  }
+  tourBox.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('trNext')){ if (tourAt < TOUR.length - 1) tourGo(tourAt + 1); else tourEnd(); }
+    else if (b.classList.contains('trBack')) tourGo(tourAt - 1);
+    else if (b.classList.contains('trMore')) openSheet(tourId);
+    else tourEnd();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheetOpen) tourEnd(); });
+  $('tourBtn').addEventListener('click', function(){ tourGo(0); });
+
+  /* the words at each end of the slider are buttons too */
+  function endTo(v){ if (play) stopPlay(); tourAnim = null; setT(v, 'end'); if (tourId) tourBox.classList.toggle('us', v === 1); }
+  $('endNow').addEventListener('click', function(){ endTo(0); });
+  $('endUs').addEventListener('click', function(){ endTo(1); });
 
   /* ---------- per-frame updates ---------- */
   function updateUnits(dt){
@@ -1675,10 +1736,11 @@ function start3D(THREE, OrbitControls){
     if (dead) return;
     time += dt;
     try {
+      if (tourAnim) stepTour(dt);
       if (play) stepPlay(dt);
       else if (camAnim) stepCam(dt);
       else {
-        if (!userHold && idle > 0){ idle -= dt; if (idle <= 0 && !reduce && !sheetOpen) controls.autoRotate = true; }
+        if (!userHold && idle > 0){ idle -= dt; if (idle <= 0 && !reduce && !sheetOpen && !tourId) controls.autoRotate = true; }
         controls.update(dt);
       }
       setOffset(dt);

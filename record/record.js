@@ -1,0 +1,153 @@
+/* ============================================================
+   Track record: what governments said, set beside what happened.
+   Checked 22 December 2026. House rules for this page:
+   1. A claim is only called false when a fact-checker, court or official
+      body ruled it false. We never write "lied": that needs proof they knew.
+   2. Every line has a source, and the government's own reason where we
+      found one.
+   3. The last Labour government gets the same test.
+   ============================================================ */
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function links(list){ return list.map(function(s){ return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · '); }
+
+var S = {
+  committee:['RNZ, bills that skipped select committee (Sept 2026)', 'https://www.rnz.co.nz/news/politics/1479683/pity-the-committee-48-meeting-days-55-laws'],
+  newsroomU:['Newsroom, record for skipping select committee (April 2026)', 'https://newsroom.co.nz/2026/04/16/govt-sets-new-record-for-bills-skipping-select-committee/'],
+  tinz:['Transparency International NZ, faster is not better (2026)', 'https://www.transparency.org.nz/blog/faster-is-not-better'],
+  debate:['Newsroom, fact-checking the leaders’ debate (Oct 2026)', 'https://newsroom.co.nz/2026/10/15/fact-checking-the-leaders-debate-after-luxon-and-hipkins-said-they-never-lie/']
+};
+
+/* ---------- 1. said, and what happened ---------- */
+var SAID = [
+  { tag:'Nobody can show it', said:'Families would be up to $250 a fortnight better off.', who:'National, 2023 election',
+    did:'In May 2025 the government could not say how many families, if any, got the full amount. No more than 249 households could have by then.',
+    reply:'Nicola Willis said $250 was an example and people got what the policy set out. Christopher Luxon apologised in 2023 for leaving out the words “up to”.',
+    src:[['NZ Herald, who got the full amount (2025)', 'https://www.nzherald.co.nz/nz/politics/government-not-geared-up-to-know-how-many-people-if-any-received-252-tax-promise/ANCPEAMSABGZHMSMI5ETCOSKHQ/'], ['NZ Herald, Luxon apologises (2023)', 'https://nzherald.co.nz/nz/politics/election-2023-christopher-luxon-apologises-for-tax-policy-inaccuracies-immediately-repeats-error/54WUSFDZDZGT5EMN6GVZYOFBXA']] },
+  { tag:'Rated false', said:'Labour created “three years of recession”.', who:'Christopher Luxon, January 2025',
+    did:'AAP FactCheck rated it false. The economy had shrunk at times, but there was no unbroken three-year recession.', reply:'We found no correction.',
+    src:[['AAP FactCheck', 'https://www.aap.com.au/factcheck/new-zealand-pm-luxon-wrong-about-three-year-recession/']] },
+  { tag:'Rated false', said:'The minimum wage has “more or less” kept up with inflation.', who:'Christopher Luxon, October 2026 debate',
+    did:'Newsroom rated it false. The minimum wage went up 2%, 1.5% and 1.9% while prices went up 4.7%, 2.2% and 3.1%.', reply:'We found no correction from Christopher Luxon.',
+    src:[S.debate] },
+  { tag:'Rated false', said:'On ending late enrolment: “I think we were right to take the advice from the Auditor-General’s 2023 review.”', who:'Christopher Luxon, November 2026',
+    did:'AAP FactCheck rated it false. The review did not advise changing the enrolment rules.', reply:'We found no correction.',
+    src:[['AAP FactCheck', 'https://www.aap.com.au/factcheck/luxons-claim-on-electoral-law-change-is-false/']] },
+  { tag:'Missed', said:'500 more police within two years.', who:'Coalition promise, due November 2025',
+    did:'Missed. A year after the deadline they were still 75 short, and it is now expected in 2027.', reply:'Police point to people leaving. The 10,636 constables in November 2026 were a record number.',
+    src:[['NZ Herald, 500 police target (2026)', 'https://www.nzherald.co.nz/nz/politics/govt-unlikely-to-hit-its-500-new-police-target-this-year/PKF5BJ62G5FW5LAOAX5WQMUAAM/']] },
+  { tag:'Late and partly', said:'We will fund 13 named cancer treatments.', who:'National, August 2023',
+    did:'None were in the first Budget. A month later Pharmac got $604 million, with up to 7 of the 13 at first. By February 2025, 10 of the 13 were funded or proposed.', reply:'The rest were to be replaced by drugs as good or better, and the money covers up to 54 medicines.',
+    src:[['The Spinoff, timeline of the promise (2024)', 'https://thespinoff.co.nz/politics/05-06-2024/the-full-timeline-of-nationals-broken-cancer-drugs-promise'], ['RNZ, $604m for Pharmac (2024)', 'https://www.rnz.co.nz/news/politics/520419/cancer-drugs-promise-government-confirms-600m-extra-for-pharmac'], ['NZ Herald, 10 of 13 (2025)', 'https://www.nzherald.co.nz/bay-of-plenty-times/news/whakatane-liver-cancer-patient-welcomes-new-pharmac-funding-for-life-extending-drugs/AWMCPRXZ6BAEFHPWPMUESGOBQA/']] }
+];
+
+/* ---------- 2. laws made without a public hearing ---------- */
+var SKIPPED = [['2008 to 2011', 24, 'National'], ['2011 to 2014', 11, 'National'], ['2014 to 2017', 16, 'National'], ['2017 to 2020', 18, 'Labour'], ['2020 to 2023', 29, 'Labour'], ['2023 to 2026', 38, 'National']];
+
+/* ---------- 3. before and after: dir = 1 better, -1 worse, 0 mixed ---------- */
+var NUMBERS = [
+  { m:'Unemployment', a:'4.0%', ad:'Dec 2023', b:'5.7%', bd:'Sept 2026', dir:-1, note:'174,000 people, the highest rate since 2015. A rise was already forecast before the 2023 election.', src:['NZ Herald / Stats NZ', 'https://www.nzherald.co.nz/business/economy/employment/unemployment-rate-rises-to-57-population-of-hamilton-out-of-work/PIJWWWQSK5DG3JKM6MRWCU25ZI/'] },
+  { m:'First surplus', a:'2026/27', ad:'forecast in 2023', b:'2028/29', bd:'forecast in Sept 2026', dir:-1, note:'The new forecast uses a measure that leaves out ACC. Counting ACC, it is still 2028/29.', src:['Westpac on the 2026 pre-election update', 'https://assets.dam.westpac.co.nz/is/content/wnzl/dist/all-of-bank/economic-reports/economic-data/Economic-Data_290926-PREFU_bulletin_29Sep26.pdf'], src2:['1News on the 2023 update', 'https://www.1news.co.nz/2023/09/12/prefu-government-books-opened-ahead-of-election/'] },
+  { m:'People sleeping rough in Auckland', a:'426', ad:'Sept 2024', b:'940', bd:'Sept 2025', dir:-1, note:'People known to outreach providers, not a full count.', src:['RNZ', 'https://www.rnz.co.nz/news/national/581923/homelessness-in-auckland-more-than-doubles-to-940-people-in-year-to-september-survey'] },
+  { m:'Inflation', a:'4.7%', ad:'Dec 2023', b:'3.7%', bd:'Sept 2026', dir:0, note:'It fell to 2.2% in late 2024, then rose again. The Reserve Bank’s target is 1% to 3%.', src:['Stats NZ', 'https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/'], src2:S.debate },
+  { m:'Households in emergency housing motels', a:'3,141', ad:'Dec 2023', b:'441', bd:'Nov 2026', dir:1, note:'Critics say tighter rules turned people away. This does not count people sleeping rough.', src:['MSD, Nov 2026', 'https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/housing/monthly-housing-update/2026/monthly-housing-report-november-2026.pdf'], src2:['DPMC, target 8', 'https://www.dpmc.govt.nz/sites/default/files/2026-09/gt-factsheet-target-8-jun26.pdf'] },
+  { m:'Victims of violent crime', a:'185,000', ad:'year to Oct 2023', b:'147,577', bd:'year to May 2026', dir:1, note:'From a survey with wide margins of error. Violence in public places recorded by police is about the same.', src:['DPMC, target 4', 'https://www.dpmc.govt.nz/sites/default/files/2026-09/gt-factsheet-target-4-jun26.pdf'], src2:['Newsroom, police figures', 'https://newsroom.co.nz/2026/11/04/govt-tough-on-crime-but-quiet-on-family-violence-say-justice-advocates/'] },
+  { m:'Planned surgery within four months', a:'62%', ad:'Sept 2023', b:'71%', bd:'Sept 2026', dir:1, note:'The target is 95%.', src:['Health targets, Dec 2026', 'https://livenews.co.nz/2026/12/15/health-targets-all-five-improve-despite-worst-flu-season-in-a-decade/'], src2:['DPMC, target 2', 'https://www.dpmc.govt.nz/sites/default/files/2026-09/gt-factsheet-target-2-jun26.pdf'] },
+  { m:'Students at school regularly', a:'46.7%', ad:'Term 3, 2023', b:'52.3%', bd:'Term 3, 2026', dir:1, note:'The goal is 80% by 2030.', src:['Education Counts', 'https://www.educationcounts.govt.nz/statistics/attendance'] }
+];
+
+/* ---------- 4. what changed for you ---------- */
+var CHANGED = [
+  { t:'Your vote', rows:[
+    ['You can no longer enrol on election day. Enrolment closes 13 days before. In 2023, 110,000 people enrolled on the day. The government’s own Attorney-General found it appears to breach the Bill of Rights.', 'Faster counting and more certainty.', [['Electoral Commission, 2023 results', 'https://elections.nz/media-and-news/2023/official-results-for-the-2023-general-election'], ['Ministry of Justice, law changes', 'https://www.justice.govt.nz/about/news-and-media/news/electoral-law-changes/'], ['Attorney-General’s report (2025)', 'https://www.justice.govt.nz/assets/Documents/Publications/25072025-Electoral-Amendment-Bill.pdf']]],
+    ['Anyone sentenced to prison for an offence since 20 December 2025 loses their vote, however short the sentence.', '', [['Corrections, voting in prison', 'https://www.corrections.govt.nz/our_work/in_prison/being_in_prison/voting_in_prison']]],
+    ['149 projects were picked for a fast track around normal consent rules. Donors linked to fast-track projects have given political parties over $1 million since 2022, almost 90% of it to National and NZ First.', 'Being on the list does not guarantee consent, and decisions move to another minister when there is a conflict.', [['RNZ, the project list (2024)', 'https://www.rnz.co.nz/news/politics/536285/fast-track-projects-speaker-rules-no-private-benefit-in-list'], ['RNZ, donations (2026)', 'https://www.rnz.co.nz/news/politics/596301/1m-in-political-donations-from-entities-linked-to-fast-track-applications-revealed']]] ] },
+  { t:'Your pay', rows:[
+    ['Pay equity law was rewritten in two days with no public hearing, stopping 33 claims and saving the government $12.8 billion over four years. In 2026 the High Court found it discriminated against women. The Crown has appealed.', 'The old system was flawed and too loose about what counts as discrimination.', [['RNZ, claims stopped (2025)', 'https://www.rnz.co.nz/news/political/560069/government-halts-all-pay-equity-claims-makes-it-harder-to-lodge-new-ones'], ['1News, the saving (2025)', 'https://www.1news.co.nz/2025/05/22/trade-offs-and-choices-finance-minister-on-128b-pay-equity-saving/'], ['ODT, High Court ruling (2026)', 'https://www.odt.co.nz/news/national/scrapping-pay-equity-breached-womens-rights-high-court-rules-j7239at9'], ['Newswire, the appeal (2026)', 'https://newswire.co.nz/2026/12/crown-law-appeals-pay-equity-ruling-bill-of-rights-new-zealand/']]],
+    ['Fair Pay Agreements were repealed under urgency.', 'They forced one group’s views on every worker and business in an industry.', [['RNZ (2023)', 'https://www.rnz.co.nz/news/political/504707/parliament-repeals-fair-pay-agreements']]],
+    ['The law making Inland Revenue report on how fair the tax system is was repealed under urgency, in the government’s first month.', 'The extra reports used up Inland Revenue’s time.', [['RNZ (2023)', 'https://www.rnz.co.nz/news/political/505073/government-to-repeal-taxation-principles-reporting-act-under-urgency']]] ] },
+  { t:'Your home', rows:[
+    ['Landlords got their mortgage interest tax break back: $2.9 billion over four years.', 'It restores the rule from before 2021 and takes pressure off rents.', [['Treasury, official information response (2025)', 'https://www.treasury.govt.nz/sites/default/files/2025-10/oia-20250580.pdf']]],
+    ['Landlords can end a rolling tenancy with 90 days’ notice and no reason.', '', [['Tenancy Services (2025)', 'https://www.tenancy.govt.nz/about-tenancy-services/news/changes-to-tenancy-terminations-now-in-force/']]],
+    ['Kāinga Ora stopped 212 projects that would have built 3,479 homes. Another 254 projects went ahead.', 'They cost too much or were in the wrong places.', [['RNZ (2025)', 'https://www.rnz.co.nz/news/top/564594/kainga-ora-halts-hundreds-of-housing-developments-sells-vacant-land']]],
+    ['The First Home Grant was scrapped.', 'The money went to 1,500 social homes.', [['RNZ (2024)', 'https://www.rnz.co.nz/news/political/517499/government-confirms-first-home-grants-to-be-scrapped']]] ] },
+  { t:'Your health', rows:[
+    ['The law to end smoking for the next generation was repealed under urgency, and the tax on heated tobacco was halved.', 'It helps smokers switch. Daily smoking has kept falling, to 5.9%.', [['RNZ, the repeal (2024)', 'https://www.rnz.co.nz/news/political/510439/smokefree-generation-law-scrapped-by-coalition-government'], ['RNZ, heated tobacco (2024)', 'https://www.rnz.co.nz/news/top/529387/most-benefit-of-government-s-tobacco-tax-cuts-will-go-to-tobacco-company-philip-morris-officials-told-casey-costello'], ['Health survey 2025/26', 'https://www.nationaltribune.com.au/daily-smoking-continues-to-decline-latest-health-survey-shows/']]],
+    ['The $5 prescription charge came back for people aged 14 to 64 without a Community Services Card.', 'Free scripts for everyone were untargeted, and the money would go to cancer drugs.', [['1News (2024)', 'https://www.1news.co.nz/2024/05/30/budget-2024-5-prescription-fee-back-in-weeks-with-some-exceptions/']]],
+    ['School lunches were cut to $3 a meal. In 2025 about half met nutrition standards, rising to 75% by term 4.', 'It cost about $130 million less, and the minister called the Auditor-General’s report “process over outcomes”.', [['RNZ, Auditor-General (2026)', 'https://www.rnz.co.nz/news/politics/643601/auditor-general-issues-warning-over-government-s-school-lunch-scheme']]],
+    ['The new Dunedin Hospital was scaled back.', 'It could have reached $3 billion.', [['RNZ (2026)', 'https://www.rnz.co.nz/news/political/588852/new-dunedin-hospital-s-approved-budget-higher-than-government-claimed']]] ] },
+  { t:'Māori and the Treaty', rows:[
+    ['The Treaty Principles Bill drew 295,670 written submissions, 90% against. It was voted down 112 to 11.', 'Only ACT voted for it. National had agreed to support it only as far as select committee.', [['RNZ, submissions', 'https://www.rnz.co.nz/news/politics/572677/parliament-s-workload-squeezing-out-committees'], ['1News, the vote (2025)', 'https://www.1news.co.nz/2025/04/10/treaty-principles-bill-voted-down-amid-fiery-mp-debate']]],
+    ['The Waitangi Tribunal found that plans to weaken Treaty clauses in 18 laws breach the Treaty, and so did cutting te reo in the public service.', '', [['Tribunal, 18 laws (2026)', 'https://waitangitribunal.govt.nz/en/news/new-tribunal-releases-report-on-the-governments-proposed-repeal-or-downgrading-of-treatytiriti-provisions-in-18-statutesnews-page'], ['Tribunal, te reo (2025)', 'https://waitangitribunal.govt.nz/en/news/tribunal-releases-report-on-te-reo-in-the-public-sector']]],
+    ['Councils were made to hold polls on their Māori wards: 24 voted to remove them and 18 to keep them.', 'Communities should decide.', [['RNZ (2025)', 'https://www.rnz.co.nz/news/political/576556/final-results-confirm-axeing-of-more-than-half-of-maori-wards']]] ] },
+  { t:'Climate and big projects', rows:[
+    ['The 2050 methane target was cut from 24 to 47% down to 14 to 24%, and all the Climate Change Commission’s advice to strengthen the 2050 targets was rejected.', 'Tougher targets would cost the economy and food production.', [['ODT / RNZ (2025)', 'https://www.odt.co.nz/news/national/bill-halving-methane-reduction-targets-passes-rnz'], ['RNZ, Commission advice (2025)', 'https://www.rnz.co.nz/news/national/580824/government-rejects-all-of-climate-change-commission-s-emissions-target-recommendations']]],
+    ['The ban on new oil and gas exploration was lifted.', 'Energy security and jobs.', [['NZ Petroleum and Minerals (2025)', 'https://www.nzpam.govt.nz/about/news/crown-minerals-amendment-act-2025-now-law']]],
+    ['Cancelling the iReX ferries took the bill for that project to $671 million.', 'Treasury had warned the cost of ferries and ports was ballooning.', [['1News (2025)', 'https://www.1news.co.nz/2025/08/15/how-much-it-cost-to-cancel-irex-ferry-contract-671-million/']]] ] },
+  { t:'Following the rules', rows:[
+    ['The Ombudsman found Casey Costello’s handling of information requests on tobacco “unreasonable and contrary to law”.', 'Casey Costello accepted the finding and apologised.', [['Ombudsman (2024)', 'https://www.ombudsman.parliament.nz/resources/requests-information-about-smokefree-legislation']]],
+    ['Shane Jones’s trip to Canada cost $63,000. $33,000 had been approved.', 'A booking error, approved afterwards.', [['ODT (2026)', 'https://www.odt.co.nz/news/national/significant-errors-willis-criticises-jones-over-30k-travel-blowout-tq5z753u']]],
+    ['The High Court ruled the limits on puberty blockers unlawful.', 'A cautious approach, because the evidence is weak.', [['The Spinoff (2026)', 'https://thespinoff.co.nz/politics/22-10-2026/high-court-overturns-puberty-blocker-restrictions']]] ] }
+];
+
+/* ---------- 5. the same test for Labour, 2017 to 2023 ---------- */
+var LABOUR = [
+  { tag:'Missed', said:'KiwiBuild: 100,000 homes in 10 years.', who:'Labour, 2017', did:'The target was dropped in 2019 with 258 built. By December 2023 the total was 2,229.',
+    src:[['RNZ, target dropped (2019)', 'https://www.rnz.co.nz/news/top/398097/kiwibuild-reset-government-drops-100-000-home-target-adds-400m-fund'], ['Wikipedia, citing the housing ministry', 'https://en.wikipedia.org/wiki/KiwiBuild']] },
+  { tag:'Missed', said:'Light rail to Mt Roskill within four years.', who:'Labour, 2017', did:'Never built. The next government cancelled it in January 2024.',
+    src:[['RNZ (2024)', 'https://www.rnz.co.nz/news/national/506674/national-led-government-officially-cancels-auckland-light-rail-plans']] },
+  { tag:'Partly met', said:'Cut child poverty.', who:'Labour, 2017', did:'Children in low-income homes fell from 16.5% in 2018 to 12.6% in 2025. Children going without basics did not improve: 14.3% in 2025. Both span two governments, and Stats NZ will correct the 2025 figures in February 2027.',
+    src:[['Stats NZ (2026)', 'https://www.stats.govt.nz/information-releases/child-poverty-statistics-year-ended-june-2025/']] },
+  { tag:'Misled the House', said:'A wrong answer to Parliament, corrected late.', who:'Jan Tinetti, 2023', did:'The Privileges Committee found a high degree of negligence, but not contempt. Jan Tinetti apologised.',
+    src:[['RNZ (2023)', 'https://www.rnz.co.nz/news/political/492852/jan-tinetti-made-error-of-judgement-that-misled-Parliament-privileges-committee-finds']] },
+  { tag:'Withdrawn', said:'“National’s tax plan cuts free public transport for disabled Kiwis.”', who:'Labour, September 2023', did:'False. The people it meant were never eligible for free public transport. Labour took the ad down.',
+    src:[['RNZ (2023)', 'https://www.rnz.co.nz/news/election-2023/497492/labour-removes-false-advertising-over-public-transport-for-disabled-people']] },
+  { tag:'Reversed', said:'A Three Waters clause that a later Parliament would need 60% to undo.', who:'Greens’ amendment, backed by Labour, 2022', did:'Passed under urgency against legal advice. Labour called it a mistake and removed it.',
+    src:[['RNZ (2022)', 'https://www.rnz.co.nz/news/political/480046/three-waters-government-announces-it-will-remove-entrenchment-clause-from-legislation'], ['RNZ, how it passed (2022)', 'https://www.rnz.co.nz/news/political/480002/questions-remain-over-how-three-waters-anti-privatisation-clause-got-past-ministers']] }
+];
+
+/* ---------- 6. next to us ---------- */
+var US = [
+  ['38 laws with no public hearing', 'Every law gets a public hearing, unless it is a true emergency', '/bills/#say'],
+  ['Claims with no source, and no penalty', 'MPs show their source and answer for knowingly lying to you', '/bill/'],
+  ['Enrolment closed before election day', 'Enrol right up to and on election day', '/bills/#vote'],
+  ['A $2.9 billion tax break for landlords', 'Every gain taxed like wages, and lower tax on work', '/plan/'],
+  ['The $5 prescription charge brought back', 'Free prescriptions, dental and three GP visits a year', '/plan/#families'],
+  ['The tax fairness report scrapped', 'A yearly report on who pays what, big companies included', '/bills/#who']
+];
+
+/* ---------- draw ---------- */
+function saidCard(x){
+  return '<article class="rcCard"><div class="rcSaid"><small>They said</small><p>' + esc(x.said) + '</p><span>' + esc(x.who) + '</span></div>' +
+    '<div class="rcDid"><small>What happened</small><b class="rcTag">' + esc(x.tag) + '</b><p>' + esc(x.did) + '</p>' + (x.reply ? '<p class="rcReply"><b>Their side:</b> ' + esc(x.reply) + '</p>' : '') +
+    '<p class="src">' + links(x.src) + '</p></div></article>';
+}
+$('rcSaid').innerHTML = SAID.map(saidCard).join('');
+$('rcLabour').innerHTML = LABOUR.map(saidCard).join('');
+
+$('rcBars').innerHTML = SKIPPED.map(function(r, i){
+  var last = i === SKIPPED.length - 1;
+  return '<div class="rcBar' + (last ? ' now' : '') + '"><span>' + r[0] + '<small>' + r[2] + '-led</small></span><div><i style="width:' + (r[1] / 38 * 100).toFixed(1) + '%"></i></div><b>' + r[1] + '</b></div>';
+}).join('');
+$('rcBarSrc').innerHTML = links([S.committee, S.newsroomU, S.tinz]) + '. Counts to 20 September 2026.';
+
+var DIR = { '1':['up', 'Better'], '0':['mid', 'Mixed'], '-1':['down', 'Worse'] };
+$('rcNums').innerHTML = NUMBERS.map(function(n){
+  var d = DIR[String(n.dir)];
+  return '<article class="rcNum ' + d[0] + '"><div class="rcNumTop"><h3>' + esc(n.m) + '</h3><span>' + d[1] + '</span></div>' +
+    '<div class="rcPair"><div><b>' + esc(n.a) + '</b><small>' + esc(n.ad) + '</small></div><i aria-hidden="true">→</i><div><b>' + esc(n.b) + '</b><small>' + esc(n.bd) + '</small></div></div>' +
+    '<p>' + esc(n.note) + '</p><p class="src">' + links(n.src2 ? [n.src, n.src2] : [n.src]) + '</p></article>';
+}).join('');
+
+$('rcChanged').innerHTML = CHANGED.map(function(g, i){
+  return '<details class="rcGroup"' + (i < 1 ? ' open' : '') + '><summary><h3>' + esc(g.t) + '</h3><small>' + g.rows.length + ' changes</small></summary><ul>' + g.rows.map(function(r){
+    return '<li><p>' + esc(r[0]) + '</p>' + (r[1] ? '<p class="rcReply"><b>Their side:</b> ' + esc(r[1]) + '</p>' : '') + '<p class="src">' + links(r[2]) + '</p></li>';
+  }).join('') + '</ul></details>';
+}).join('');
+
+$('rcUs').innerHTML = '<div class="rcUsRow rcUsHead"><span>What they did</span><span>What we would do</span></div>' + US.map(function(r){
+  return '<a class="rcUsRow" href="' + r[2] + '"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + ' →</b></a>';
+}).join('');
+})();

@@ -1334,7 +1334,7 @@ function renderFooter(){
     }).join('') + '</ul>' +
     '<h4>Party policy sources</h4>' +
     '<ul class="srcList">' + PARTIES.map(function(p){
-      return '<li><a href="' + p.sourceUrl + '" target="_blank" rel="noopener">' + esc(p.label) + ', announced 2026 policy</a></li>';
+      return '<li><a href="' + p.sourceUrl + '" target="_blank" rel="noopener">' + esc(p.label) + ', 2026 election policy</a></li>';
     }).join('') + '</ul>' +
     '<div class="fnotes">' +
     '<p>' + esc(BRACKETS_SHARE_NOTE) + '</p>' +

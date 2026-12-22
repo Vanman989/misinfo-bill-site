@@ -1,4 +1,4 @@
-/* ============ Honest Politics Party ============
+/* ============ Honest Politics NZ ============
    Same brand as the bill page: Newsreader + Public Sans, ink, paper, flame. */
 :root{
   --ink:#13161B; --paper:#FAF8F4; --rule:#E7E2D6; --flame:#D2541F; --amber:#E5A024; --deep:#1F2A33;
@@ -15,17 +15,6 @@ h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 .wrap{max-width:780px;margin:0 auto;padding:0 18px}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.topIn{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 17px/1 var(--serif);letter-spacing:-.01em}
-.mark{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--flame);color:var(--paper);font:800 14px var(--sans)}
-.nav{display:flex;gap:16px;font:600 13.5px var(--sans)}
-.nav a{text-decoration:none;color:var(--sec)}
-.nav a:hover{color:var(--ink)}
-.navCta{padding:7px 12px;border-radius:16px;background:var(--flame);color:#fff!important}
-@media (max-width:720px){ .nav a:not(.navCta){display:none} }
-
 /* hero */
 .hero{background:linear-gradient(180deg,#FFF6EC 0%,var(--paper) 100%);color:var(--ink);padding:52px 0 48px;position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
 .hero::after{content:'';position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(229,160,36,.22),transparent 65%)}
@@ -34,10 +23,6 @@ p{text-wrap:pretty}
 .heroTitle em{font-style:normal;color:var(--flame)}
 .heroSub{margin:14px 0 0;max-width:600px;font:500 clamp(18px,4.8vw,21px)/1.45 var(--sans);color:var(--sec)}
 .heroCta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;font:700 15px var(--sans);text-decoration:none;border:0;cursor:pointer}
-.btnFlame{background:var(--flame);color:#fff}
-.btnGhost{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
-.btnInk{background:var(--flame);color:#fff}
 .billBand{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding:12px 14px;border-radius:12px;
   background:#fff;border:1px solid var(--rule);box-shadow:var(--shad);text-decoration:none;font-size:14.5px;color:var(--sec)}
 .billBand b{color:var(--ink)}
@@ -190,10 +175,6 @@ p{text-wrap:pretty}
 .book p{margin:6px 0 0;font-size:14px;color:var(--sec)}
 @media (min-width:700px){ .reading{grid-template-columns:1fr 1fr} }
 
-/* footer */
-.foot{padding:32px 0 52px;font-size:13px;color:var(--sec);border-top:1px solid var(--rule)}
-.promoter{font-weight:700;color:var(--txt)}
-.need{color:var(--red)}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 
 /* the plan in one minute */
@@ -300,23 +281,5 @@ p{text-wrap:pretty}
 .wrapWide{max-width:1080px}
 .heroPage{padding:40px 0 34px}
 .heroPage .heroTitle{font-size:clamp(38px,10vw,64px)}
-.exH{margin:0 0 16px;font:700 clamp(28px,7.4vw,40px)/1.1 var(--serif);letter-spacing:-.015em}
-.exGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.exTile{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:18px 18px;border-radius:18px;background:#fff;border:1px solid var(--rule);
-  box-shadow:var(--shad);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s;overflow:hidden}
-.exTile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px}
-.exTile:hover,.exTile:focus-visible{transform:translateY(-2px);box-shadow:0 2px 4px rgba(19,22,27,.05),0 12px 28px rgba(19,22,27,.12)}
-.exBig{display:grid;place-items:center;min-width:72px;height:72px;padding:0 10px;border-radius:16px;font:700 24px/1 var(--serif);letter-spacing:-.02em}
-.exBody b{display:block;font:700 21px/1.2 var(--serif)}
-.exBody span{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--sec)}
-.exGo{font:700 22px var(--sans);color:var(--flame)}
-.ex-flame::before{background:var(--flame)}.ex-flame .exBig{background:#FDE7DC;color:var(--flame)}
-.ex-green::before{background:var(--green)}.ex-green .exBig{background:#E2F3EA;color:var(--green)}
-.ex-amber::before{background:var(--amber)}.ex-amber .exBig{background:#FBEFD6;color:#8A5A0B}
-.ex-red::before{background:var(--red)}.ex-red .exBig{background:#FBEFEC;color:var(--red)}
-.ex-blue::before{background:var(--blue)}.ex-blue .exBig{background:#E3EDF6;color:var(--blue)}
-.exFeature{background:linear-gradient(120deg,#FFF6EC,#fff 60%);border-color:#F1DCC6}
-.exFeature .exBig{min-width:88px;height:88px;font-size:30px}
-.exFeature .exBody b{font-size:25px}
 @media (min-width:700px){ .exGrid{grid-template-columns:repeat(2,minmax(0,1fr))} .exFeature{grid-column:1 / -1} }
 @media (min-width:1000px){ .exGrid{grid-template-columns:repeat(3,minmax(0,1fr))} }

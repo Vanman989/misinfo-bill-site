@@ -1,6 +1,6 @@
-/* ============ Honest Politics Party: follow the money ============
+/* ============ Honest Politics NZ: follow the money ============
    1. gainsViz: 1986 to 2026, Rich List vs prices vs average pay.
-   2. flowViz: where $11b a year goes, today vs our plan. Stream widths and
+   2. flowViz: where the uncollected tax goes, today vs our plan. Stream widths and
       the number of moving dots are both in proportion to the dollars.
    Needs data.js, finance.js. */
 (function(){
@@ -34,7 +34,7 @@ var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: red
       col('prices', 'Prices', 'shopping basket (CPI), not houses') +
     '</div>' +
     '<p class="gvFoot">If average pay had grown like the Rich List, it would be <b>' + money(Math.round(P.from * rich / 100) * 100) + ' a week</b>. It is ' + money(P.to) + '.</p>' +
-    '<p class="src">' + link(R.src) + ' · ' + link(H.src) + ' · ' + link(H.src2) + ' · ' + link(P.src) + ' · ' + link(P.srcCpi) + ' · ' + link(P.src2) + '. 1986 pay is an estimate. Prices: 1986 average to June 2026 (×' + cpi.toFixed(2) + '). Houses: 1986 annual median to September 2026.</p>';
+    '<p class="src">' + link(R.src) + ' · ' + link(H.src) + ' · ' + link(H.src2) + ' · ' + link(P.src) + ' · ' + link(P.srcCpi) + ' · ' + link(P.src2) + '. 1986 pay is an estimate. Prices: 1986 average to September 2026 (×' + cpi.toFixed(2) + '). Houses: 1986 annual median to November 2026.</p>';
   function col(k, name, sub){
     return '<div class="gvCol"><div class="gvBarWrap"><div class="gvBar gv-' + k + '" data-k="' + k + '"></div><b class="gvVal" data-k="' + k + '"></b></div><span class="gvName">' + name + '</span><small>' + sub + '</small></div>';
   }
@@ -67,7 +67,7 @@ var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: red
   var el = $('moneyFlow'); if (!el) return;
   var total = FIN.totalIn;
   var D = [
-    { k:'owner',  name:'The wealthiest, untaxed', cls:'d-owner',  b: total, today:true, col:'#C08A3E' },
+    { k:'owner',  name:'Not collected', cls:'d-owner',  b: total, today:true, col:'#C08A3E' },
     { k:'cut',    name:'Lower tax on work',        cls:'d-cut',    b: FIN.cut.b, col:'#1E7A55' },
     { k:'health', name:'Free GP, dental, prescriptions', cls:'d-svc', b: -FIN.moneyOut[1].b, col:'#2F5E8C' },
     { k:'fam',    name:'Family incomes',           cls:'d-svc',    b: -FIN.moneyOut[2].b, col:'#2F5E8C' },
@@ -80,7 +80,7 @@ var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: red
     '<p class="fvHead" id="fvHead" aria-live="polite"></p>' +
     '<div class="fvStage" id="fvStage"><canvas id="fvCanvas" aria-hidden="true"></canvas>' +
       '<div class="fvCols">' +
-        '<div class="fvSrcCol"><div class="fchip fvSrc" id="fvSrc"><b>' + bn(total) + '</b><span>a year in gains, inheritances and windfalls that escape tax today</span></div></div>' +
+        '<div class="fvSrcCol"><div class="fchip fvSrc" id="fvSrc"><b>' + bn(total) + '</b><span>a year in tax on gains, inheritances, windfalls and offshore fees that isn’t collected today</span></div></div>' +
         '<div class="fvMidCol"><div class="fchip fvPurse" id="fvPurse"><span>Public purse</span><b id="fvPurseAmt"></b></div></div>' +
         '<div class="fvDest" id="fvDest">' + D.map(function(d){
           return '<div class="fchip ' + d.cls + '" data-k="' + d.k + '"><span>' + esc(d.name) + '</span><b></b></div>';
@@ -103,7 +103,7 @@ var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: red
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var src = rel($('fvSrc')), purse = rel($('fvPurse'));
     var dest = {}; el.querySelectorAll('#fvDest .fchip').forEach(function(n){ dest[n.dataset.k] = rel(n); });
-    var maxW = Math.min(64, (src.b - src.t) * 0.55);       // widest stream, px, for the whole $11b
+    var maxW = Math.min(64, (src.b - src.t) * 0.55);       // widest stream, px, for the whole amount
     var k = maxW / total;
     // today: one stream, source to the wealthiest
     var today = [{ d:D[0], w:Math.max(3, total * k), path:[[src.r, src.t + (src.b - src.t) * 0.3], [dest.owner.l, dest.owner.cy]] }];
@@ -141,7 +141,7 @@ var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: red
     var set = geo[mode];
     set.forEach(function(s){ band(s, 0.42); });
     if (!still){
-      // dots per second in proportion to dollars: the whole $11b makes 140 a second
+      // dots per second in proportion to dollars: the whole amount makes 140 a second
       acc += dt * 140;
       while (acc >= 1){
         acc -= 1;
@@ -163,8 +163,8 @@ var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: red
     var plan = m === 'plan';
     el.querySelectorAll('.seg2 button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.m === m)); });
     $('fvHead').innerHTML = plan
-      ? 'Our plan: the same <b>' + bn(total) + '</b> a year comes back to everyone. <b>' + bn(FIN.cut.b) + '</b> in lower tax on work and <b>' + bn(FIN.services) + '</b> in free health care, family incomes and transport.'
-      : 'Today: <b>' + bn(total) + '</b> a year in gains, inheritances and windfalls flows to the people who own the most, and none of it is taxed.';
+      ? 'Our plan: the same <b>' + bn(total) + '</b> a year is collected and comes back to everyone. <b>' + bn(FIN.cut.b) + '</b> in lower tax on work and <b>' + bn(FIN.services) + '</b> in free health care, family incomes and transport.'
+      : 'Today: <b>' + bn(total) + '</b> a year in tax on gains, big inheritances, rezoning windfalls and offshore fees isn’t collected. The people who own the most keep most of it.';
     $('fvPurseAmt').textContent = plan ? bn(total) : '$0';
     $('fvPurse').classList.toggle('off', !plan);
     el.querySelectorAll('#fvDest .fchip').forEach(function(n){

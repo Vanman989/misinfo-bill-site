@@ -36,7 +36,6 @@ $('hxNyc').innerHTML = '<p class="lead">' + esc(NYC.intro) + '</p><div class="ny
   nycList('nyc-work', 'Working', NYC.working) + nycList('nyc-early', 'Too early to tell', NYC.early) + nycList('nyc-block', 'Blocked so far', NYC.blocked) + '</div>';
 
 $('hxLessons').innerHTML = LESSONS.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join('');
-$('promoter').innerHTML = PROMOTER ? 'Promoted by ' + esc(PROMOTER) + '.' : '<span class="need">Promoted by: add a name and contact details before this goes live.</span>';
 
 /* ---------- filters and timeline ---------- */
 var FILTERS = [['all', 'Everything'], ['pressure', 'Outside pressure'], ['worked', 'Where it worked'], ['now', 'New York now']];

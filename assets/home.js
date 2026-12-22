@@ -1,4 +1,4 @@
-/* ============ Honest Politics Party, home page ============
+/* ============ Honest Politics NZ, home page ============
    All numbers come from /assets/data.js. */
 (function(){
 'use strict';
@@ -16,10 +16,12 @@ function badge(c){ return '<span class="badge b-' + c + '">' + BADGE[c] + '</spa
   var med = 71800, saved = taxOn(med, SCHEDULES.today) - taxOn(med, SCHEDULES.ours);
   $('ovNums').innerHTML =
     '<div><b>' + money(saved) + '</b><span>more a year for the median earner</span></div>' +
-    '<div><b>' + bn(FIN.totalIn) + '</b><span>a year from taxing every gain</span></div>' +
+    '<div><b>' + bn(FIN.totalIn) + '</b><span>a year in tax that isn’t collected today</span></div>' +
     '<div><b>' + bn(FIN.net, true) + '</b><span>a year better for the books</span></div>';
   $('ovList').innerHTML = [
+    'A law that makes MPs show their source, and answer for knowingly lying to you.',
     'Every capital gain taxed like wages, family homes included.',
+    'Big tech and the big banks pay where they earn.',
     'Lower income tax, most of all for lower earners.',
     'Inheritances over $1 million taxed like income.',
     'Free GP visits, dental care and prescriptions. Free public transport, and more trains.',
@@ -32,6 +34,11 @@ function badge(c){ return '<span class="badge b-' + c + '">' + BADGE[c] + '</spa
 /* values */
 $('valuesList').innerHTML = VALUES.map(function(v, i){
   return '<div class="value"><span class="n">' + (i + 1) + '</span><h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>';
+}).join('');
+
+/* how we decide */
+$('rulesList').innerHTML = RULES.map(function(r, i){
+  return '<div class="value"><span class="n">' + (i + 1) + '</span><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p></div>';
 }).join('');
 
 /* how tax works */
@@ -69,7 +76,7 @@ $('taxCards').innerHTML = TAX_PLAN.map(function(t){
   return '<article class="card">' +
     '<div class="cardTop"><h3>' + esc(t.title) + '</h3>' + (t.amtLabel ? '<span class="amt amtZero">' + esc(t.amtLabel) + '</span>' : '<span class="amt ' + (t.b >= 0 ? 'amtUp' : 'amtDown') + '">' + bn(t.b, true) + '<small>a year</small></span>') + '</div>' +
     '<p class="plain">' + esc(t.plain) + '</p>' +
-    '<dl><dt>Who</dt><dd>' + esc(t.who) + '</dd><dt>Why</dt><dd>' + esc(t.why) + '</dd><dt>Money</dt><dd>' + esc(t.money) + ' ' + esc(t.working) + ' ' + badge(t.confidence) + '</dd></dl>' +
+    '<dl><dt>Who</dt><dd>' + esc(t.who) + '</dd><dt>Why</dt><dd>' + esc(t.why) + '</dd><dt>Money</dt><dd>' + esc(t.money) + ' ' + esc(t.working) + ' ' + badge(t.confidence) + '</dd>' + (t.against ? '<dt>Case against</dt><dd>' + esc(t.against) + '</dd>' : '') + '</dl>' +
     '<p class="src">' + srcLinks(t.src) + '</p></article>';
 }).join('');
 $('notChosen').innerHTML = '<h3>' + esc(NOT_CHOSEN.title) + '</h3><p>' + esc(NOT_CHOSEN.text) + '</p><p class="src">' + srcLinks(NOT_CHOSEN.src) + '</p>';
@@ -132,7 +139,7 @@ $('famCards').innerHTML = POLICIES.map(function(p){
 
   $('ledger').innerHTML =
     '<table class="ledger"><tbody>' +
-    '<tr><td>New money in, from taxing every gain</td><td class="up">' + bn(FIN.totalIn, true) + '</td></tr>' +
+    '<tr><td>New money in</td><td class="up">' + bn(FIN.totalIn, true) + '</td></tr>' +
     '<tr><td>Lower income tax on work</td><td class="down">' + bn(-FIN.cut.b, true) + '</td></tr>' +
     '<tr><td>Free health care, transport, family incomes</td><td class="down">' + bn(-FIN.services, true) + '</td></tr>' +
     '<tr class="tot"><td>Better for the books, every year</td><td class="up">' + bn(FIN.net, true) + '</td></tr>' +
@@ -151,6 +158,4 @@ $('readingList').innerHTML = READING.map(function(r){
   return '<a class="book" href="' + esc(r.url) + '" target="_blank" rel="noopener"><b>' + esc(r.title) + '</b><span>' + esc(r.who) + '</span><p>' + esc(r.took) + '</p></a>';
 }).join('');
 
-/* promoter statement */
-$('promoter').innerHTML = PROMOTER ? 'Promoted by ' + esc(PROMOTER) + '.' : '<span class="need">Promoted by: add a name and contact details before this goes live.</span>';
 })();

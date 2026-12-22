@@ -1,11 +1,20 @@
-/* How to schedule and automate posting. Researched 4 October 2026; prices and
+/* How to schedule and automate posting. Tools researched 4 October 2026, start guide 22 December 2026; prices and
    limits change, so each line links to the page it came from. */
 const HOWTO = '<div class="how">' +
 
-'<div class="warn"><b>Before anything goes out:</b> put the promoter statement (name plus an address, email, PO box, phone, or a link to a page with them) in the bio or About section of every account. ' +
+'<h3>Start here: from nothing to your first post</h3>' +
+'<ol>' +
+'<li><b>Pick one name.</b> Search it on Instagram, Facebook, TikTok, X and YouTube, and take the same handle everywhere, even where you won’t post yet.</li>' +
+'<li><b>Make an email just for this.</b> Turn on two-step sign-in for every account, and give a second person you trust admin access so you can’t be locked out.</li>' +
+'<li><b>Facebook first:</b> make a Page, not a personal profile.</li>' +
+'<li><b>Then Instagram:</b> make the account, switch it to a professional account (free, in settings) and link it to the Page. Meta Business Suite then posts to both.</li>' +
+'<li><b>Fill in the bio:</b> one line on what you do, the link to this site, and the promoter statement.</li>' +
+'<li><b>Start with facts.</b> One fact a post, with its source on the image. Three posts a week is plenty.</li>' +
+'<li><b>Fix mistakes in the open.</b> Post the correction where the mistake was, and say what changed. It’s what we ask of MPs.</li>' +
+'</ol>' +
+'<div class="warn"><b>The promoter statement:</b> election advertising needs one at all times, not just before an election. Put a name plus an address, email, PO box, phone, or a link to a page with them in the bio or About section of every account. ' +
 'The Electoral Commission says that covers normal posts. Boosted or paid posts must carry it on the ad itself, which these images already do. ' +
-'All election advertising must stop by the end of Friday 6 November 2026, and nothing new can go out on election day, 7 November. ' +
-'<a href="https://elections.nz/guidance-and-rules/advertising-and-campaigning/social-media" target="_blank" rel="noopener">Electoral Commission: social media</a></div>' +
+'<a href="https://elections.nz/guidance-and-rules/advertising-and-campaigning/about-election-advertising" target="_blank" rel="noopener">Electoral Commission: election advertising</a> · <a href="https://elections.nz/guidance-and-rules/advertising-and-campaigning/social-media" target="_blank" rel="noopener">social media</a></div>' +
 
 '<h3>The easy way: free, about 15 minutes a week</h3>' +
 '<ol>' +
@@ -20,7 +29,7 @@ const HOWTO = '<div class="how">' +
 '<h3>One place for everything: Buffer</h3>' +
 '<p>Buffer posts to Instagram, Facebook, LinkedIn, X, Threads, Bluesky and TikTok from one queue.</p>' +
 '<ul>' +
-'<li><b>Free:</b> 3 accounts, 10 scheduled posts each. That is exactly this set of 10 posts on, say, Instagram, Facebook and X.</li>' +
+'<li><b>Free:</b> 3 accounts, 10 scheduled posts each at a time. Enough for Instagram, Facebook and X, topped up every few weeks.</li>' +
 '<li><b>Essentials:</b> $5 USD per account per month. All seven platforms is about $35 USD a month.</li>' +
 '<li><b>Bulk upload:</b> on every plan you can upload a CSV of posts (text and one image each; 10 per upload on free, 100 on paid). Use Buffer’s own template and copy the dates and captions across from <code>schedule.csv</code>.</li>' +
 '</ul>' +
@@ -51,6 +60,6 @@ const HOWTO = '<div class="how">' +
 '<ul>' +
 '<li><b>Facebook and Instagram:</b> political ads need Meta’s authorisation and a “Paid for by” label. <a href="https://transparency.meta.com/en-gb/policies/ad-standards/SIEP-advertising/SIEP/" target="_blank" rel="noopener">Meta policy</a></li>' +
 '<li><b>LinkedIn and TikTok:</b> paid political ads are banned. Normal posts are fine. <a href="https://members.linkedin.com/legal/ads-policy" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-politics-government-and-elections" target="_blank" rel="noopener">TikTok</a></li>' +
-'<li><b>Spending:</b> spend more than $17,000 including GST on election advertising and you must register with the Electoral Commission as a third-party promoter.</li>' +
+'<li><b>Spending:</b> at the 2026 election, anyone spending more than $17,000 including GST on election advertising from 7 August to 6 November had to register with the Electoral Commission as a third-party promoter.</li>' +
 '</ul>' +
 '</div>';

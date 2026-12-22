@@ -23,25 +23,26 @@ const REVENUE = {
   sourceName: 'Treasury, Financial Statements of the Government 2024/25 (audited)'
 };
 
-/* ---------- Spending mix, Budget 2025 core Crown forecast 2025/26 ----------
-   Treasury's own "how taxpayers' money is being spent" chart. Total $150.3B.
-   https://www.treasury.govt.nz/sites/default/files/2025-05/b25-at-a-glance.pdf */
+/* ---------- Spending mix, Budget 2026 core Crown forecast 2026/27 ----------
+   Treasury's own "how taxpayers' money is being spent" chart. Total $154.7B.
+   "Everything else" includes running government ($6.6B).
+   https://budget.govt.nz/budget/pdfs/at-a-glance/b26-at-a-glance.pdf */
 const SPENDING = {
-  year: 'Budget 2025 forecast, 2025/26',
-  totalB: 150.3,
+  year: 'Budget 2026 forecast, 2026/27',
+  totalB: 154.7,
   sinks: [
-    { id: 'health',    emoji: '🏥', label: 'Health',            b: 32.7, pct: 21.8 },
-    { id: 'welfare',   emoji: '🏘️', label: 'Welfare',           b: 25.5, pct: 17.0 },
-    { id: 'super',     emoji: '👴', label: 'NZ Super',          b: 24.7, pct: 16.4 },
-    { id: 'education', emoji: '🏫', label: 'Education',         b: 21.5, pct: 14.3 },
-    { id: 'other',     emoji: '🧰', label: 'Everything else',   b: 21.9, pct: 14.6 },
-    { id: 'debt',      emoji: '💼', label: 'Debt interest',     b: 9.5,  pct: 6.3 },
-    { id: 'law',       emoji: '🚓', label: 'Law & order',       b: 7.3,  pct: 4.9 },
-    { id: 'transport', emoji: '🛣️', label: 'Transport',         b: 7.2,  pct: 4.8 }
+    { id: 'health',    emoji: '🏥', label: 'Health',            b: 34.2, pct: 22.1 },
+    { id: 'welfare',   emoji: '🏘️', label: 'Welfare',           b: 27.0, pct: 17.5 },
+    { id: 'super',     emoji: '👴', label: 'NZ Super',          b: 26.5, pct: 17.1 },
+    { id: 'education', emoji: '🏫', label: 'Education',         b: 22.4, pct: 14.5 },
+    { id: 'other',     emoji: '🧰', label: 'Everything else',   b: 21.7, pct: 14.0 },
+    { id: 'debt',      emoji: '💼', label: 'Debt interest',     b: 10.2, pct: 6.6 },
+    { id: 'law',       emoji: '🚓', label: 'Law & order',       b: 7.6,  pct: 4.9 },
+    { id: 'transport', emoji: '🛣️', label: 'Transport',         b: 5.1,  pct: 3.3 }
   ],
-  note: 'Debt interest ($9.5B) ≈ Law & order + Transport combined.',
-  sourceUrl: 'https://www.treasury.govt.nz/sites/default/files/2025-05/b25-at-a-glance.pdf',
-  sourceName: 'Treasury, Budget 2025 at a Glance'
+  note: 'Debt interest ($10.2B) is more than Law & order ($7.6B).',
+  sourceUrl: 'https://budget.govt.nz/budget/pdfs/at-a-glance/b26-at-a-glance.pdf',
+  sourceName: 'Treasury, Budget 2026 at a Glance'
 };
 
 /* ---------- Current brackets + who pays what ----------
@@ -324,7 +325,7 @@ const HISTORY = [
     topRate: 39, gst: 15, hasIncomeTax: true, hasLandTax: false, hasDeathDuty: false,
     loophole: 0.95,
     revenueStory: 'Bright-line cut back to 2 years (Jul 2024). Landlord interest deductibility restored to 100% (Apr 2025). Brackets adjusted for the first time in 14 years.',
-    built: 'Nine years of property-tax tightening reversed in one Budget. Debt interest now $9.5B/yr, more than Law & order and Transport combined.',
+    built: 'Nine years of property-tax tightening reversed in one Budget. Debt interest now $10.2B/yr, more than Law & order.',
     fact: 'NZ remains one of the only developed countries with no general capital gains tax, no wealth tax, no inheritance tax and no land tax.',
     confidence: 'solid'
   }
@@ -444,15 +445,15 @@ const WEALTH = {
     { year: 2026, totalB: 129, billionaires: 26, note: '24× growth in 40 years; average individual lister $78M → $984M' }
   ],
   /* Same 40 years, ordinary pay: ≈$400/wk (1986, interpolated between the
-     sourced $285/wk 1984 and $529/wk 1989, estimate) → $1,679/wk (Stats NZ
-     QES June 2025, solid). CPI 1986→2025: 3.09× (triangulated). Real wage
+     sourced $285/wk 1984 and $529/wk 1989, estimate) → $1,743/wk (Stats NZ
+     QES September 2026, solid). CPI 1986→2026: 3.22×. Real wage
      growth ~0.5–0.9%/yr corroborated by NZIER. */
   payCompare: {
-    richMult: '24×', richRealMult: '≈7.9×',
-    payMult: '≈4×', payRealMult: '≈1.2–1.4×',
-    pay1986: '≈$400/wk', payNow: '$1,679/wk', cpiMult: '3.09×',
-    line: 'Their pile grew 24×, nearly eightfold after inflation. The average pay packet grew ≈4×, barely a quarter more, in real terms, after 40 years.',
-    caveat: 'Pay: ≈$400/wk 1986 (interpolated between sourced 1984/1989 figures, estimate) → $1,679/wk (Stats NZ, June 2025). Prices themselves rose 3.09× over the period.'
+    richMult: '24×', richRealMult: '≈7.6×',
+    payMult: '≈4×', payRealMult: '≈1.4×',
+    pay1986: '≈$400/wk', payNow: '$1,743/wk', cpiMult: '3.22×',
+    line: 'Their pile grew 24×, more than sevenfold after inflation. The average pay packet grew ≈4×, barely a third more, in real terms, after 40 years.',
+    caveat: 'Pay: ≈$400/wk 1986 (interpolated between sourced 1984/1989 figures, estimate) → $1,743/wk (Stats NZ, September 2026). Prices themselves rose 3.22× over the period.'
   },
   sources: [
     { name: 'Treasury WP 23/01, Estimating the distribution of wealth in NZ', url: 'https://www.treasury.govt.nz/sites/default/files/2023-04/twp23-01.pdf' },
@@ -628,7 +629,7 @@ const PARTY_80K = {
 /* ---------- Sources for the footer ---------- */
 const SOURCES = [
   { name: 'Treasury, Financial Statements of the Government 2024/25 (audited actuals)', url: 'https://www.treasury.govt.nz/sites/default/files/2025-10/fsgnz-2025.pdf' },
-  { name: 'Treasury, Budget 2025 at a Glance', url: 'https://www.treasury.govt.nz/sites/default/files/2025-05/b25-at-a-glance.pdf' },
+  { name: 'Treasury, Budget 2026 at a Glance', url: 'https://budget.govt.nz/budget/pdfs/at-a-glance/b26-at-a-glance.pdf' },
   { name: 'IRD, Tax rates for individuals', url: 'https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals' },
   { name: 'NZ Parliamentary Library, Income tax rates research brief', url: 'https://www3.parliament.nz/mi/pb/library-research-papers/research-papers/library-research-brief-income-tax-rates/' },
   { name: 'IRD, High-Wealth Individuals Research Project (2023)', url: 'https://www.ird.govt.nz/-/media/project/ir/home/documents/about-us/high-wealth-research-project/hwi-research-project/final-report-april-2023/report-high-wealth-individuals-research-project.pdf' },
@@ -640,7 +641,7 @@ const SOURCES = [
   { name: 'IRD, Individuals’ total taxable income', url: 'https://www.ird.govt.nz/about-us/tax-statistics/revenue-refunds/income-distribution/individuals-total-taxable-income' },
   { name: 'RNZ, Greens propose wealth, corporate and inheritance taxes (2026)', url: 'https://www.rnz.co.nz/news/politics/609649/greens-propose-wealth-corporate-and-inheritance-taxes-to-fund-income-tax-changes' },
   { name: 'RNZ, Labour CGT: seven questions (2025)', url: 'https://www.rnz.co.nz/news/business/577065/what-you-need-to-know-seven-questions-about-a-capital-gains-tax' },
-  { name: 'Stats NZ, Labour market statistics (income), June 2025', url: 'https://www.stats.govt.nz/information-releases/labour-market-statistics-income-june-2025-quarter/' },
+  { name: 'Stats NZ, Labour market statistics, September 2026', url: 'https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/' },
   { name: 'Rankin (2014), NZ income tax in the Muldoon years 1967-84 (NZOYB rate tables)', url: 'http://keithrankin.co.nz/Rankin_Muldoon-years_Hamilton-conference_2014.pdf' },
   { name: 'Treasury WP 12/04, Average marginal income tax rates for NZ, 1907-2009', url: 'https://www.treasury.govt.nz/publications/wp/average-marginal-income-tax-rates-new-zealand-1907-2009-wp-12-04' }
 ];

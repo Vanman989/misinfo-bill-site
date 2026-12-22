@@ -1,0 +1,38 @@
+/* our bills, on top of /assets/party.css */
+.blFirst{display:grid;gap:18px;padding:22px;border-radius:18px;background:#fff;border:1px solid #F1DCC6;border-top:5px solid var(--flame);box-shadow:var(--shad)}
+.blFirst small,.blBill header small{font:800 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--flame)}
+.blFirst h2{margin:6px 0 8px;font:700 clamp(26px,4vw,36px)/1.12 var(--serif);letter-spacing:-.02em}
+.blFirst p{margin:0;color:var(--sec);font-size:17px}
+.blFirst .heroCta{margin-top:0}
+.blJump{display:grid;gap:10px;margin-top:14px}
+.blJump a{display:block;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--rule);text-decoration:none}
+.blJump b{display:block;font:700 18px/1.2 var(--serif)}
+.blJump span{display:block;margin-top:4px;font-size:14px;color:var(--sec)}
+.blJump a:hover{border-color:var(--flame)}
+@media (min-width:700px){ .blJump{grid-template-columns:1fr 1fr 1fr} }
+
+.blBill{scroll-margin-top:80px;margin-top:22px;border-radius:18px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shad);overflow:hidden}
+.blBill header{padding:22px 22px 16px}
+.blBill h2{margin:4px 0 4px;font:700 clamp(26px,3.6vw,34px)/1.12 var(--serif);letter-spacing:-.02em}
+.blBill header p{margin:0;font-size:18px;color:var(--sec)}
+.blSteps{display:grid}
+.blSteps>div{padding:18px 22px}
+.blSteps h3{margin:0 0 8px;font:800 12px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.blSteps p,.blSteps li{margin:0;font-size:16.5px;line-height:1.45}
+.blDid{background:#ECE9E3}
+.blYou{background:#F6F2EA}
+.blFix{background:#FFF1E2}
+.blFix h3{color:var(--flame)}
+.blFix ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.blFix li{position:relative;padding-left:24px;font-weight:600}
+.blFix li::before{content:'';position:absolute;left:3px;top:.28em;width:6px;height:11px;border:solid var(--flame);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@media (min-width:860px){ .blSteps{grid-template-columns:1fr 1fr 1.25fr} }
+.blSides{display:grid;gap:14px;margin:0;padding:18px 22px}
+.blSides dt{font-weight:800;font-size:14px}
+.blSides dd{margin:3px 0 0;font-size:15px;color:var(--sec)}
+@media (min-width:700px){ .blSides{grid-template-columns:1fr 1.4fr;gap:26px} }
+.blDraft{margin:0 22px;border-top:1px solid var(--rule)}
+.blDraft summary{padding:14px 0;cursor:pointer;font-weight:700;color:var(--flame)}
+.blDraft ol{margin:0 0 14px;padding-left:24px;display:grid;gap:8px;font:500 17px/1.45 var(--serif)}
+.blBill>.src{margin:0;padding:12px 22px 18px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}
+.blJump a:focus-visible,.blDraft summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}

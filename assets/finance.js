@@ -1,5 +1,5 @@
 /* ============================================================
-   Honest Politics Party, the finance model
+   Honest Politics NZ, the finance model
    One place that adds up every figure. Needs /assets/data.js and
    /assets/income-dist.js (IRD's count of people by income band).
    ============================================================ */
@@ -42,13 +42,16 @@ function bracketCost(from, to){
 /* ---------- The whole plan, added up ($b a year, full strength) ---------- */
 const FIN = (function(){
   var cut = bracketCost(SCHEDULES.today, SCHEDULES.ours);
+  var CORP = TAX_PLAN.filter(function(t){ return t.id === 'corporate'; })[0];
   var moneyIn = [
     { label:'Capital gains, everything except homes', b:5.8, early:'about $1.7b a year over the first five years', conf:'official',
       src:TAX_PLAN[0].src[0] },
     { label:'Capital gains on homes', b:2.8, early:'small at first, building as homes are sold', conf:'estimate',
       src:TAX_PLAN[0].src[1] },
     { label:'Inheritances over $1 million', b:1.0, early:'$953m in year one', conf:'party', src:TAX_PLAN[1].src[0] },
-    { label:'Rezoning windfalls', b:1.4, early:'grows as councils rezone', conf:'official', src:TAX_PLAN[2].src[0] }
+    { label:'Rezoning windfalls', b:1.4, early:'grows as councils rezone', conf:'official', src:TAX_PLAN[2].src[0] },
+    { label:'Levy on the four biggest banks', b:0.373, early:'$373m in year one', conf:'party', src:CORP.src[0] },
+    { label:'Tax on fees big tech sends offshore', b:0.204, early:'$204m in year one', conf:'party', src:CORP.src[0] }
   ];
   var byId = {}; POLICIES.forEach(function(p){ byId[p.id] = p; });
   var moneyOut = [

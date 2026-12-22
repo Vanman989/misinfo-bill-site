@@ -110,7 +110,6 @@ html.townPage{scroll-behavior:auto}
 .pillBtn:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(210,84,31,.38)}
 .pillBtn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .pillBtn svg{width:22px;height:22px;flex:none}
-#play.pulse{animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 6px 18px rgba(210,84,31,.32),0 0 0 0 rgba(210,84,31,.35)}50%{box-shadow:0 6px 18px rgba(210,84,31,.32),0 0 0 10px rgba(210,84,31,0)}}
 .ctrlLeg{flex:1;min-width:0}
 .ctrlLeg .tLeg{margin-top:0}
@@ -134,11 +133,13 @@ html.townPage{scroll-behavior:auto}
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D2541F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E") center/26px no-repeat;
   border:4px solid var(--flame);box-shadow:0 4px 14px rgba(210,84,31,.38),0 0 0 6px rgba(229,160,36,.18)}
 #slider:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--amber),0 4px 14px rgba(210,84,31,.38)}
-.ends{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px;margin-top:3px;pointer-events:none}
-.ends span{font:800 13px var(--sans);letter-spacing:.15em;text-transform:uppercase}
+#tourBtn.pulse{animation:pulse 2.2s ease-in-out infinite}
+.ends{display:flex;justify-content:space-between;align-items:baseline;padding:0 10px;margin-top:3px}
+.ends button{padding:4px 6px;border:0;background:none;text-align:left;cursor:pointer;font:800 13px var(--sans);letter-spacing:.15em;text-transform:uppercase}
 .ends small{display:block;font:600 11.5px var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);margin-top:1px}
 .eNow{color:#7C776C}
-.eUs{color:var(--flame);text-align:right}
+.ends .eUs{color:var(--flame);text-align:right}
+.ends button:focus-visible{outline:3px solid var(--amber);border-radius:6px}
 .hint{margin:6px 16px 0;font:600 12px var(--sans);color:var(--muted);text-align:center}
 
 #scrollHint{position:absolute;left:50%;z-index:7;bottom:200px;transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:9px 14px;border-radius:20px;
@@ -146,6 +147,33 @@ html.townPage{scroll-behavior:auto}
 #scrollHint svg{width:18px;height:18px;color:var(--flame);animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .scrollMode #scrollHint{display:flex}
+
+/* ---------- the tour ---------- */
+#tour{position:absolute;z-index:9;left:24px;top:50%;transform:translateY(-50%);margin-top:-40px;width:min(390px,38vw);padding:18px 20px 20px;border-radius:20px;background:#fff;border:1px solid var(--rule);
+  box-shadow:0 2px 4px rgba(19,22,27,.05),0 18px 44px rgba(19,22,27,.18)}
+#tour[hidden]{display:none}
+.touring #hud,.touring #you,.touring .ctrlTop,.touring .hint,.touring #scrollHint{display:none!important}
+.trTop{display:flex;justify-content:space-between;align-items:center}
+.trX{width:40px;height:40px;margin:-8px -10px -8px 0;border:0;border-radius:50%;background:none;font:400 26px/1 var(--sans);color:var(--muted);cursor:pointer}
+#tour h2{margin:4px 0 14px;font:700 clamp(25px,2.6vw,33px)/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.trNow,.trUs{padding:12px 14px;border-radius:14px;transition:opacity .5s}
+.trNow{background:#ECE9E3;color:#55524B}
+.trUs{margin-top:8px;background:#FFF3E3;border:1px solid rgba(210,84,31,.28);opacity:.35}
+#tour.us .trUs{opacity:1}
+.trNow b,.trUs b{font:800 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.trUs b{color:var(--flame)}
+#tour p{margin:4px 0 0;font:600 16.5px/1.42 var(--sans)}
+.trBtns{display:flex;align-items:center;gap:10px;margin-top:16px}
+.trBtns .pillBtn{padding:0 26px}
+.trMore{margin-left:auto;border:0;background:none;padding:10px 4px;font:700 14px var(--sans);color:var(--sec);text-decoration:underline;cursor:pointer}
+.trX:focus-visible,.trMore:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+@media (max-width:760px){
+  #tour{left:10px;right:10px;width:auto;top:auto;transform:none;margin:0;bottom:var(--ctrlH,120px);padding:14px 16px 14px;border-radius:18px}
+  #tour h2{margin:2px 0 10px;font-size:23px}
+  #tour p{font-size:15px}
+  .trNow,.trUs{padding:9px 12px}
+  .trBtns{margin-top:12px}
+}
 
 /* ---------- loading ---------- */
 #loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#F6F1E8;transition:opacity .7s}
@@ -251,6 +279,6 @@ html.townPage{scroll-behavior:auto}
 }
 @media (min-width:761px){ .ctrlTop .spacer{display:none} }
 @media (prefers-reduced-motion:reduce){
-  #sweep i,#play.pulse,#scrollHint svg,.ldBar i{animation:none}
+  #sweep i,#tourBtn.pulse,#scrollHint svg,.ldBar i{animation:none}
   #sheet{transition:none}
 }

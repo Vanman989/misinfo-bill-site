@@ -1,10 +1,10 @@
-/* ============ Honest Politics Party, social posts ============
+/* ============ Honest Politics NZ, social posts ============
    One entry per post. lines = the big text on the image ([text, size at
    1080px wide, colour]); sub = two small lines under the rule;
    short = caption for X, Bluesky, Threads, TikTok; long = caption for
    Instagram, Facebook, LinkedIn. Every claim matches /assets/data.js. */
 const C = { paper:'#13161B', flame:'#D2541F', amber:'#A86B12', green:'#1E7A55', muted:'#857F72' };  // 'paper' is the main text colour on the light card
-const TAGS = ['#NZPol', '#NZElection2026', '#TaxFairness', '#CapitalGainsTax', '#HonestPolitics'];
+const TAGS = ['#NZPol', '#NZPolitics', '#TaxFairness', '#CapitalGainsTax', '#HonestPolitics'];
 
 const POSTS = [
   { id:'labour', title:'Labour over wealth',
@@ -17,7 +17,7 @@ const POSTS = [
     lines:[['Money', 160, C.paper], ['earned is', 160, C.paper], ['money taxed.', 160, C.amber]],
     sub:['A gain on a house or shares is income,', 'just like your wages.'],
     short:'Money earned is money taxed. A gain on a house or shares is income, just like your wages. We’d tax every gain at your normal rate and use it to cut the tax on work.',
-    long:'Money earned is money taxed.\n\nSell a rental, shares, a business or a farm for more than you paid, and that gain is income. Today most of it is never taxed, while your wages are taxed before you even see them.\n\nOur plan: every capital gain added to your income for the year and taxed at your normal rate. Every dollar it raises goes into bringing the tax on work down.' },
+    long:'Money earned is money taxed.\n\nSell a rental, shares, a business or a farm for more than you paid, and that gain is income. Today most of it is never taxed, while your wages are taxed before you even see them.\n\nOur plan: every capital gain spread over the years you owned it and taxed at your normal rate. The money goes to lower tax on work, free GP visits and lifting family incomes.' },
 
   { id:'twice', title:'Myth: taxing the same dollar twice',
     lines:[['“It’s taxing', 118, C.muted], ['the same', 118, C.muted], ['dollar twice.”', 118, C.muted], ['No.', 150, C.flame]],
@@ -65,13 +65,31 @@ const POSTS = [
     lines:[['24×', 330, C.amber], ['Rich List growth', 64, C.paper], ['since 1986.', 64, C.paper]],
     sub:['Average pay: about 4×.', 'Who did the work?'],
     short:'Since 1986 NZ’s Rich List grew 24 times over, from $5.3B to $129B. Average pay grew about 4 times. Who did the work?',
-    long:'Since 1986, New Zealand’s Rich List has grown 24 times over: from $5.3 billion to $129 billion.\n\nThe average pay packet grew about 4 times, barely a quarter more after inflation.\n\nWe value labour over wealth. The tax system should too.' },
+    long:'Since 1986, New Zealand’s Rich List has grown 24 times over: from $5.3 billion to $129 billion.\n\nThe average pay packet grew about 4 times, barely a third more after inflation.\n\nWe value labour over wealth. The tax system should too.' },
 
   { id:'family', title:'The rise of the family',
     lines:[['A home.', 150, C.paper], ['A doctor.', 150, C.paper], ['Time with', 150, C.paper], ['your kids.', 150, C.flame]],
     sub:['The rise of the family.', 'That is what a good economy is for.'],
     short:'A home. A doctor when you need one. Time with your kids. That’s what a good economy is for.',
     long:'A home you can afford. A doctor when you need one. Time with your kids.\n\nThat is what a good economy is for.\n\nOur plan: let cities build homes, three free GP visits a year, and family incomes lifted like the 2018 package that cut child poverty, paid for by taxing wealth like work.' },
+
+  { id:'bigtech', title:'Google’s $4.4M tax bill',
+    lines:[['$1.139B in.', 170, C.paper], ['$4.4M tax.', 170, C.flame], ['Google New Zealand,', 64, C.paper], ['2024.', 64, C.paper]],
+    sub:['Over $1B left as a service fee', 'to its own company in Singapore.'],
+    short:'Google NZ took in $1.139 billion in 2024. Over $1 billion went to Singapore as a service fee. Tax paid here: $4.4 million. (RNZ, 2025)',
+    long:'Google New Zealand took in $1.139 billion in 2024.\n\nOver $1 billion of it went to Google’s own company in Singapore as a “service fee”. Tax paid in New Zealand: $4.4 million.\n\nThat is legal today. We would keep the company tax rate where it is and tax those fees at 5% before they leave.\n\nSource: company accounts reported by RNZ, September 2025.' },
+
+  { id:'hearing', url:'/record/#process', title:'38 laws, no public hearing',
+    lines:[['38 laws', 200, C.flame], ['passed with no', 104, C.paper], ['public hearing.', 104, C.paper]],
+    sub:['The most since at least 1987.', 'Source: RNZ and Newsroom, 2026'],
+    short:'38 laws were passed this term with no public hearing, the most since at least 1987. Last term it was 29. A law that changes your life should ask you first. (RNZ, Newsroom, 2026)',
+    long:'38 laws were passed from 2023 to 2026 with no public hearing. That is the most since at least 1987.\n\nLabour’s last term skipped it 29 times, so this isn’t about one side.\n\nA law that changes your life should ask you first. Our Have Your Say Bill would give every new law a public hearing, unless three-quarters of MPs agree it’s a real emergency.\n\nSources: RNZ, September 2026. Newsroom, April 2026.' },
+
+  { id:'enrol', url:'/bills/#vote', title:'110,000 enrolled on election day',
+    lines:[['110,000', 210, C.flame], ['people enrolled on', 84, C.paper], ['election day in 2023.', 84, C.paper]],
+    sub:['Now enrolment closes 13 days before.', 'Source: Electoral Commission'],
+    short:'110,000 people enrolled on election day in 2023. Now enrolment closes 13 days before. We’d open it again, right up to and on the day. (Electoral Commission)',
+    long:'110,000 people enrolled on election day in 2023.\n\nNow enrolment closes 13 days before. The government says that makes the count faster. Its own Attorney-General found it appears to breach the Bill of Rights.\n\nOur Every Vote Counts Bill would let you enrol right up to and on election day.\n\nSources: Electoral Commission, 2023. Attorney-General’s report, 2025.' },
 
   { id:'bill', title:'Our first bill',
     lines:[['Lie under oath:', 108, C.paper], ['prison.', 108, C.flame], ['Lie to voters?', 108, C.paper], ['No offence.', 108, C.flame]],

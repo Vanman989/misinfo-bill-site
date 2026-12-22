@@ -4,22 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F4">
-<title>One town: now vs with us. Honest Politics Party</title>
-<meta name="description" content="Drag one slider and watch a whole town change, from how New Zealand works now to how it works with us. Lower tax on work, free GP and dental, free trains, a public supermarket and family homes. Every figure costed.">
+<title>One town, now vs with us: Honest Politics NZ</title>
+<meta name="description" content="Drag from now to with us and watch a whole town change. Every figure costed.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Honest Politics Party">
+<meta property="og:site_name" content="Honest Politics NZ">
 <meta property="og:title" content="One town: now vs with us">
-<meta property="og:description" content="Drag from now to with us and watch the whole town change. Every figure costed against Treasury's books.">
+<meta property="og:description" content="Drag from now to with us and watch a whole town change. Every figure costed.">
 <meta property="og:url" content="https://honestpoliticsnz.pages.dev/town/">
 <meta property="og:locale" content="en_NZ">
 <meta property="og:image" content="https://honestpoliticsnz.pages.dev/og-party.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Honest Politics NZ. We value labour over wealth. Money earned is money taxed.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://honestpoliticsnz.pages.dev/og-party.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23D2541F'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='52' text-anchor='middle' fill='%23FAF8F4'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600;1,6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/party.css">
+<link rel="stylesheet" href="/assets/chrome.css">
 <link rel="stylesheet" href="/town/town.css">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -27,15 +30,35 @@
 
 <header class="top">
   <div class="topIn">
-    <a class="brand" href="/"><span class="mark">H</span>Honest Politics Party</a>
-    <nav class="nav">
+    <a class="brand" href="/"><span class="mark">H</span>Honest Politics NZ</a>
+    <nav class="nav" aria-label="Main">
       <a href="/plan/">Plan</a>
+      <a href="/bills/">Our bills</a>
+      <a href="/record/">Track record</a>
       <a href="/tax/">Your tax</a>
       <a href="/finance/">Costings</a>
       <a href="/myths/">Myths</a>
       <a href="/history/">History</a>
       <a href="/social/" class="navCta">Share</a>
     </nav>
+    <details class="menu">
+      <summary><i aria-hidden="true"></i>Menu</summary>
+      <nav aria-label="All pages">
+        <a href="/">Home</a>
+        <a href="/plan/">The plan</a>
+        <a href="/bills/">Our bills</a>
+        <a href="/bill/">The first bill</a>
+        <a href="/record/">Track record</a>
+        <a href="/tax/">Your tax</a>
+        <a href="/money/">Follow the money</a>
+        <a href="/finance/">Costings</a>
+        <a href="/myths/">Myths</a>
+        <a href="/history/">History</a>
+        <a href="/river/">The Tax River</a>
+        <a href="/town/" aria-current="page">The 3D town</a>
+        <a href="/social/">Share</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -61,9 +84,10 @@
 
   <div id="ctrl">
     <div class="ctrlTop">
-      <button class="pillBtn pulse" id="play" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.22)"/><path id="playIcon" d="M9.5 7.5v9l7.5-4.5z" fill="#fff"/></svg>
-        <span id="playTxt">Watch it change</span>
+      <button class="pillBtn pulse" id="tourBtn" type="button">Show me, step by step</button>
+      <button class="ghostBtn" id="play" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M9.5 7.5v9l7.5-4.5z" fill="#D2541F"/></svg>
+        <span id="playTxt">Watch it all change</span>
       </button>
       <div class="ctrlLeg" id="ctrlLeg" aria-hidden="true"></div>
       <span class="spacer"></span>
@@ -74,13 +98,15 @@
     </div>
     <div class="sliderBox">
       <input id="slider" type="range" min="0" max="1000" step="1" value="0" aria-label="Slide from now to with us" aria-valuetext="Now">
-      <div class="ends" aria-hidden="true">
-        <span class="eNow">Now<small>how it works today</small></span>
-        <span class="eUs">With us<small>how it works with the plan</small></span>
+      <div class="ends">
+        <button type="button" class="eNow" id="endNow">Now<small>how it works today</small></button>
+        <button type="button" class="eUs" id="endUs">With us<small>how it works with the plan</small></button>
       </div>
     </div>
     <p class="hint" id="hint">Drag the town to turn it. Scroll to zoom. Tap any building for the detail.</p>
   </div>
+
+  <section id="tour" aria-label="Step by step" aria-live="polite" hidden></section>
 
   <div id="loading">
     <div class="ldIn">
