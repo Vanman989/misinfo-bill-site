@@ -24,6 +24,18 @@
 .rcBar b{font:700 24px/1 var(--serif)}
 .rcBar.now b{color:var(--flame)}
 
+.rcAg{display:grid;gap:12px;margin:8px 0 18px}
+.rcAgRow{padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shad)}
+.rcAgRow h3{margin:0;font:700 19px/1.25 var(--serif)}
+.rcAgRow .rcAgHow{margin:4px 0 12px;color:var(--ink)}
+.rcAgBar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+.rcAgBar div{height:22px;border-radius:6px;background:#F3E6D6}
+.rcAgBar i{display:block;height:100%;border-radius:6px;background:var(--flame)}
+.rcAgBar b{font:700 26px/1 var(--serif);color:var(--flame)}
+.rcAgBar small{font:600 13px var(--sans);color:var(--muted)}
+.rcAgRow p{margin:8px 0 0;font-size:15px;color:var(--sec)}
+.rcAgRow .src{font-size:12px;color:var(--muted)}
+
 .rcNums{display:grid;gap:12px}
 .rcNum{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shad)}
 .rcNumTop{display:flex;justify-content:space-between;align-items:start;gap:12px}

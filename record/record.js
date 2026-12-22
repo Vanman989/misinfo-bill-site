@@ -49,6 +49,27 @@ var SAID = [
 /* ---------- 2. laws made without a public hearing ---------- */
 var SKIPPED = [['2008 to 2011', 24, 'National'], ['2011 to 2014', 11, 'National'], ['2014 to 2017', 16, 'National'], ['2017 to 2020', 18, 'Labour'], ['2020 to 2023', 29, 'Labour'], ['2023 to 2026', 38, 'National']];
 
+/* ---------- 2b. passed with most submissions against ----------
+   pc = % of submissions (or of people who wrote in) against. */
+var AGAINST = [
+  { n:'Regulatory Standards Act', pc:98.7, how:'Checks laws against a set list of principles, with a board to judge them.', count:'159,000 submissions', when:'Passed November 2025', reply:'David Seymour said many people who wrote in had been misled about it.',
+    src:[['Te Ao Māori News, the count (2025)', 'https://www.teaonews.co.nz/2025/10/15/select-committee-backs-contentious-regulatory-standards-bill-despite-overwhelming-opposition/'], ['RNZ, the final vote (2025)', 'https://www.rnz.co.nz/news/top/578793/controversial-regulatory-standards-bill-passes-third-reading']] },
+  { n:'Move-on orders', pc:98, how:'Lets police order people who are begging or sleeping rough to move on.', count:'More than 98% against, 1% for', when:'Passed under urgency, September 2026', reply:'Paul Goldsmith said “A move-on order is not a criminal charge.” Under-18s were taken out after the hearing.',
+    src:[['RNZ, the final vote (2026)', 'https://www.rnz.co.nz/news/politics/1451355/controversial-move-on-orders-pass-third-reading-under-urgency'], ['NZ Herald, the committee report (2026)', 'https://www.nzherald.co.nz/nz/politics/mps-suggest-government-weaken-move-on-orders-in-just-released-select-committee-report/7LHHJGTH35DR5PPXMMRSGY6ZDM/']] },
+  { n:'Fast-track changes', pc:95, how:'Changed the fast-track law a year after it was made.', count:'2,518 submissions', when:'Passed under urgency, December 2025', reply:'It was meant to help new supermarkets compete. The government backed down on some of the changes before it passed.',
+    src:[['RNZ, 95% opposed (2025)', 'https://www.rnz.co.nz/news/top/580921/95-percent-of-fast-track-amendment-bill-submitters-opposed-to-changes'], ['RNZ, the final vote (2025)', 'https://www.rnz.co.nz/news/top/581500/fast-track-amendment-passes-under-urgency-backtracks-on-controversial-proposals']] },
+  { n:'Ending the oil and gas ban', pc:94.48, how:'Lifted the ban on new oil and gas exploration.', count:'5,524 submissions, counted by the Green Party in the committee’s report', when:'Passed July 2025', reply:'Energy security and jobs.',
+    src:[['Select committee report (2024)', 'https://selectcommittees.parliament.nz/view/SelectCommitteeReport/de4d797f-16d0-4429-104d-08dcf94925e1'], ['NZ Petroleum and Minerals, now law (2025)', 'https://www.nzpam.govt.nz/about/news/crown-minerals-amendment-act-2025-now-law']] },
+  { n:'Fast-track Approvals Act', pc:86, how:'Takes big projects around the normal consent rules.', count:'25,017 submissions', when:'Passed December 2024', reply:'Needed for growth, housing and energy. After the hearing, the final say moved from ministers to expert panels.',
+    src:[['Allen + Clarke, who counted them for the environment ministry', 'https://allenandclarke.com/au/resource-hub/what-25000-new-zealanders-said-about-the-fast-track-approvals-bill'], ['RNZ, the final vote (2024)', 'https://www.rnz.co.nz/news/top/536961/fast-track-bill-passes-into-law-amid-protest']] },
+  { n:'Voting law changes', pc:80.2, how:'Closed enrolment 13 days before election day, and took the vote from anyone sentenced to prison.', count:'2,738 submissions', when:'Passed December 2025', reply:'Faster counting and more certainty.',
+    src:[['RNZ, the count (2025)', 'https://www.rnz.co.nz/news/political/580237/justice-committee-recommends-passing-electoral-amendment-bill-with-some-amendments'], ['RNZ, the final vote (2025)', 'https://www.rnz.co.nz/news/political/582069/electoral-amendment-bill-passes-its-third-reading-in-parliament']] },
+  { n:'English Language Act', pc:65, label:'Near ⅔', how:'Made English an official language.', count:'1,601 submissions, almost two-thirds against', when:'Passed July 2026', reply:'The committee’s chair rejected claims it would undermine te reo Māori or sign language.',
+    src:[['RNZ, the count (2026)', 'https://www.rnz.co.nz/news/politics/633090/english-language-bill-no-changes-suggested-by-justice-select-committee'], ['ODT / RNZ, the final vote (2026)', 'https://www.odt.co.nz/news/national/english-to-become-nzs-third-official-language-dkz3dnlq']] },
+  { n:'Section 7AA repeal, Oranga Tamariki', pc:60.9, how:'Removed Oranga Tamariki’s legal duty to put the Treaty’s principles into practice.', count:'3,748 submissions', when:'Passed April 2025', reply:'Karen Chhour said it was “to remove any confusion for people on the ground making decisions”.',
+    src:[['Vine, the count (2025)', 'https://vine.org.nz/news/oranga-tamariki-updates-repeal-of-section-7aa-consultation-on-long-term-insights-briefing-and-report-on-oversights-system'], ['RNZ, the final vote (2025)', 'https://www.rnz.co.nz/news/top/557101/bill-unbinding-treaty-principles-oranga-tamariki-passes-final-reading']] }
+];
+
 /* ---------- 3. before and after: dir = 1 better, -1 worse, 0 mixed ---------- */
 var NUMBERS = [
   { m:'Unemployment', a:'4.0%', ad:'Dec 2023', b:'5.7%', bd:'Sept 2026', dir:-1, note:'174,000 people, the highest rate since 2015. A rise was already forecast before the 2023 election.', src:['NZ Herald / Stats NZ', 'https://www.nzherald.co.nz/business/economy/employment/unemployment-rate-rises-to-57-population-of-hamilton-out-of-work/PIJWWWQSK5DG3JKM6MRWCU25ZI/'] },
@@ -137,6 +158,12 @@ $('rcBars').innerHTML = SKIPPED.map(function(r, i){
   return '<div class="rcBar' + (last ? ' now' : '') + '"><span>' + r[0] + '<small>' + r[2] + '-led</small></span><div><i style="width:' + (r[1] / 38 * 100).toFixed(1) + '%"></i></div><b>' + r[1] + '</b></div>';
 }).join('');
 $('rcBarSrc').innerHTML = links([S.committee, S.newsroomU, S.tinz]) + '. Counts to 20 September 2026.';
+
+$('rcAgainst').innerHTML = AGAINST.map(function(r){
+  return '<div class="rcAgRow"><h3>' + esc(r.n) + '</h3><p class="rcAgHow">' + esc(r.how) + '</p>' +
+    '<div class="rcAgBar"><div><i style="width:' + r.pc + '%"></i></div><b>' + esc(r.label || Math.round(r.pc) + '%') + '<small> against</small></b></div>' +
+    '<p>' + esc(r.count) + '. ' + esc(r.when) + '.</p><p class="rcReply"><b>Their side:</b> ' + esc(r.reply) + '</p><p class="src">' + links(r.src) + '</p></div>';
+}).join('');
 
 var DIR = { '1':['up', 'Better'], '0':['mid', 'Mixed'], '-1':['down', 'Worse'] };
 $('rcNums').innerHTML = NUMBERS.map(function(n){
